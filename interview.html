@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practice Interview Room - InterviewAce AI</title>
+  <!-- Tailwind Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cyberDarker: '#030712',
+            cyberDark: '#0f172a',
+            cyberPurple: '#7c3aed',
+            cyberPurpleHover: '#8b5cf6',
+            cyberCyan: '#06b6d4'
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- RequireJS for Monaco Editor CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js"></script>
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="bg-cyberDarker text-gray-300 min-h-screen flex relative overflow-hidden">
+
+  <!-- Sidebar Navigation (Minimized to icons for massive arena focus) -->
+  <aside class="w-20 border-r border-white/5 bg-cyberDarker py-6 flex flex-col justify-between shrink-0 items-center">
+    <div class="space-y-8 flex flex-col items-center">
+      <a href="dashboard.html" class="w-10 h-10 rounded-lg bg-gradient-cyber flex items-center justify-center" title="Dashboard">
+        <i data-lucide="brain" class="w-5 h-5 text-white"></i>
+      </a>
+
+      <nav class="space-y-4 flex flex-col items-center">
+        <a href="dashboard.html" class="p-3 text-gray-400 hover:text-white hover:bg-white/5 rounded-xl transition" title="Dashboard">
+          <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+        </a>
+        <a href="interview.html" class="p-3 text-white bg-cyberPurple/25 border border-cyberPurple/30 rounded-xl" title="Practice Session">
+          <i data-lucide="video" class="w-5 h-5"></i>
+        </a>
+        <a href="resume.html" class="p-3 text-gray-400 hover:text-white hover:bg-white/5 rounded-xl transition" title="Resume Analyzer">
+          <i data-lucide="file-check" class="w-5 h-5"></i>
+        </a>
+        <a href="roadmaps.html" class="p-3 text-gray-400 hover:text-white hover:bg-white/5 rounded-xl transition" title="Career Roadmaps">
+          <i data-lucide="route" class="w-5 h-5"></i>
+        </a>
+      </nav>
+    </div>
+
+    <div>
+      <a href="dashboard.html" class="p-3 text-gray-400 hover:text-red-400 transition" title="Exit Room">
+        <i data-lucide="log-out" class="w-5 h-5"></i>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Setup Overlay (Visible initially) -->
+  <div id="setup-overlay" class="absolute inset-0 bg-cyberDarker/95 backdrop-blur-md z-40 flex items-center justify-center p-4">
+    <div class="glass-panel p-8 max-w-xl w-full space-y-6 animated-border">
+      <div class="text-center space-y-2 border-b border-white/5 pb-4">
+        <h2 class="text-2xl font-bold text-gradient">Mock Interview Setup</h2>
+        <p class="text-xs text-gray-400">Select your parameters to initialize our adaptive Gemini interviewer agent.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div class="space-y-1.5">
+          <label class="text-gray-300 font-semibold">Target Job Role</label>
+          <input type="text" id="setup-role" class="w-full glass-input text-xs" placeholder="e.g. Frontend Engineer" value="Frontend Software Engineer">
+        </div>
+        <div class="space-y-1.5">
+          <label class="text-gray-300 font-semibold">Experience Level</label>
+          <select id="setup-experience" class="w-full glass-input text-xs">
+            <option value="Fresher (0-1 years)">Fresher (0-1 years)</option>
+            <option value="Mid-Level (2-4 years)">Mid-Level (2-4 years)</option>
+            <option value="Senior (5-8 years)">Senior (5-8 years)</option>
+          </select>
+        </div>
+        <div class="space-y-1.5">
+          <label class="text-gray-300 font-semibold">Interview Type</label>
+          <select id="setup-type" class="w-full glass-input text-xs" onchange="toggleTypeHelp(this.value)">
+            <option value="Technical">Technical Interview (HTML/React/JS Architectures)</option>
+            <option value="HR & Behavioral">HR & Behavioral Interview (STAR Framework)</option>
+            <option value="System Design">System Design Interview (Distributed structures)</option>
+            <option value="Coding">Coding Interview Mode (Monaco editor layout)</option>
+          </select>
+        </div>
+        <div class="space-y-1.5">
+          <label class="text-gray-300 font-semibold">Difficulty Mode</label>
+          <select id="setup-difficulty" class="w-full glass-input text-xs">
+            <option value="Easy">Easy (Conceptual principles)</option>
+            <option value="Medium">Medium (Implementation challenges)</option>
+            <option value="Hard">Hard (Edge scenarios & failure analysis)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="glass-panel p-4 bg-white/5 space-y-2 text-xs">
+        <div class="flex items-center gap-2 text-cyberCyan font-bold">
+          <i data-lucide="info" class="w-4 h-4"></i>
+          <span id="setup-help-title">Technical Interview Mode</span>
+        </div>
+        <p class="text-gray-400 text-[11px]" id="setup-help-desc">
+          Focuses on framework lifecycles, memory tradeoffs, and advanced conceptual architectures. Evaluates technical depth.
+        </p>
+      </div>
+
+      <button onclick="startInterviewSession()" class="glow-btn glow-btn-primary w-full py-3.5 rounded-xl text-sm flex items-center justify-center gap-2">
+        <i data-lucide="play" class="w-4 h-4"></i>
+        Launch Interview Session
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Arena split grid -->
+  <div class="flex-grow flex flex-col md:flex-row h-screen relative overflow-hidden" id="interview-arena">
+    
+    <!-- LEFT: Main Arena (Chat or Coding splits) -->
+    <div class="flex-grow flex flex-col h-full bg-cyberDarker/30 relative" id="arena-stage">
+      <!-- Top header bar -->
+      <div class="h-16 border-b border-white/5 px-6 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-4">
+          <span class="bg-cyberPurple/20 text-cyberPurpleHover px-2 py-0.5 border border-cyberPurple/30 rounded text-[10px] font-bold" id="header-type">TECHNICAL</span>
+          <h2 class="text-sm font-semibold text-white truncate max-w-[200px] md:max-w-md" id="header-role">Frontend Engineer</h2>
+        </div>
+        
+        <div class="flex items-center gap-4">
+          <label class="flex items-center gap-1.5 text-xs text-gray-400 cursor-pointer">
+            <input type="checkbox" id="voice-enable-cb" class="rounded border-white/10 accent-cyberPurple" checked>
+            <span>Voice Speech Output</span>
+          </label>
+          <button onclick="endInterviewSession()" class="glow-btn glow-btn-accent border-red-500/30 hover:bg-red-500/10 text-red-400 px-4 py-1.5 rounded-lg text-xs">
+            End Session & Review
+          </button>
+        </div>
+      </div>
+
+      <!-- Split screen wrapper -->
+      <div class="flex-grow flex h-[calc(100vh-120px)] overflow-hidden" id="split-editor-chat-wrapper">
+        <!-- Chat Area -->
+        <div class="w-full flex flex-col h-full overflow-hidden transition-all duration-300" id="chat-stage-panel">
+          <!-- Chat Messages list -->
+          <div class="flex-grow p-6 overflow-y-auto space-y-4" id="chat-messages-container">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Evaluation alert overlay (displays scoring metrics of last response in-line) -->
+          <div id="live-evaluation-alert" class="hidden mx-6 mb-4 glass-panel p-4 border border-white/5 bg-cyberPurple/5 text-xs space-y-2">
+            <div class="flex justify-between items-center border-b border-white/5 pb-1.5">
+              <span class="font-bold text-cyberCyan flex items-center gap-1"><i data-lucide="award" class="w-4 h-4"></i>Latest Response Assessment</span>
+              <span class="text-[10px] text-gray-500" id="live-eval-scores">Scores: Cl:88% | Tech:85%</span>
+            </div>
+            <p class="text-gray-300 text-[11px]" id="live-eval-strengths"></p>
+            <p class="text-gray-400 text-[11px]" id="live-eval-improved"></p>
+          </div>
+
+          <!-- Bottom response tools input -->
+          <div class="p-6 border-t border-white/5 space-y-3 shrink-0 bg-cyberDarker">
+            <div class="flex gap-3 items-end">
+              <div class="flex-grow relative">
+                <textarea id="user-input-box" class="w-full glass-input text-xs resize-none pr-12 pt-3 h-14" placeholder="Speak or type your answer here..."></textarea>
+                <button id="mic-btn" onclick="toggleSpeechRecognition()" class="absolute right-3 top-3 p-1.5 hover:bg-white/5 text-gray-400 hover:text-cyberCyan rounded-lg transition" title="Speech to text">
+                  <i data-lucide="mic" class="w-5 h-5" id="mic-icon"></i>
+                </button>
+              </div>
+              <button onclick="submitResponse()" class="glow-btn glow-btn-primary p-4 rounded-xl flex items-center justify-center h-14 shrink-0" title="Submit response">
+                <i data-lucide="send" class="w-5 h-5"></i>
+              </button>
+            </div>
+            <div class="flex items-center justify-between text-[10px] text-gray-500">
+              <span id="pacing-status-tip">Press Mic or start typing...</span>
+              <span id="speech-live-telemetry">WPM: -- | Fillers: 0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Monaco Code Editor Pane (Initially hidden) -->
+        <div class="w-0 flex flex-col h-full border-l border-white/5 overflow-hidden transition-all duration-300" id="editor-stage-panel">
+          <!-- Editor toolbar -->
+          <div class="h-12 border-b border-white/5 bg-cyberDark/15 px-4 flex items-center justify-between shrink-0">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-semibold text-white">Monaco Code IDE</span>
+              <select id="code-lang-selector" class="glass-input py-1 px-2 text-[10px] rounded" onchange="switchEditorLanguage(this.value)">
+                <option value="javascript">JavaScript</option>
+                <option value="typescript">TypeScript</option>
+                <option value="python">Python</option>
+                <option value="java">Java</option>
+              </select>
+            </div>
+            
+            <button onclick="triggerCodeReview()" class="glow-btn glow-btn-accent py-1 px-3 rounded text-[10px] flex items-center gap-1">
+              <i data-lucide="play-code" class="w-3.5 h-3.5"></i>
+              AI Code Review
+            </button>
+          </div>
+
+          <!-- Monaco Container -->
+          <div class="flex-grow w-full h-[calc(100%-48px)]" id="monaco-container">
+            <!-- Monaco injected here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: AI Interview Copilot Panel (Telemetry) -->
+    <div class="w-80 border-l border-white/5 bg-cyberDarker p-6 flex flex-col gap-6 h-full overflow-y-auto shrink-0" id="copilot-telemetry-sidebar">
+      
+      <!-- Logo Title -->
+      <div class="border-b border-white/5 pb-4 shrink-0 flex items-center justify-between">
+        <div class="flex items-center gap-2 text-white">
+          <i data-lucide="gauge" class="text-cyberCyan w-5 h-5"></i>
+          <h3 class="font-bold text-sm">AI Interview Copilot</h3>
+        </div>
+        <span class="bg-cyberPurple/20 text-cyberPurpleHover border border-cyberPurple/30 text-[9px] font-bold px-1.5 py-0.5 rounded">LIVE COAC</span>
+      </div>
+
+      <!-- Dial Canvas -->
+      <div class="glass-panel p-4 flex flex-col items-center justify-center shrink-0">
+        <canvas id="copilot-confidence-canvas" width="220" height="150" class="max-w-full"></canvas>
+      </div>
+
+      <!-- Realtime Pacing details -->
+      <div class="space-y-4 shrink-0">
+        <div class="glass-panel p-4 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-gray-400">Speaking Velocity</span>
+            <span id="copilot-wpm-text" class="font-semibold text-white">0 WPM</span>
+          </div>
+          
+          <div class="w-full bg-white/5 h-2 rounded-full overflow-hidden">
+            <!-- Pacing bar: optimal range is 120-160 -->
+            <div id="copilot-wpm-bar" class="bg-cyberCyan h-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          
+          <div class="flex justify-between text-[9px] text-gray-500">
+            <span>Slow (&lt;110)</span>
+            <span class="text-cyberCyan font-bold">Optimal (110-160)</span>
+            <span>Fast (&gt;160)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filler Words tracking -->
+      <div class="glass-panel p-4 space-y-3 shrink-0">
+        <h4 class="text-xs font-semibold text-white flex items-center justify-between">
+          <span>Filler Word Tracker</span>
+          <span id="copilot-fillers-total" class="bg-red-500/20 text-red-400 text-[10px] px-1.5 py-0.5 rounded border border-red-500/30 font-bold">0 Flagged</span>
+        </h4>
+        
+        <div class="grid grid-cols-3 gap-2 text-[10px]" id="copilot-fillers-grid">
+          <!-- um, like, basically etc -->
+        </div>
+      </div>
+
+      <!-- Dynamic suggestions feed -->
+      <div class="glass-panel p-4 space-y-3 flex-grow flex flex-col overflow-hidden">
+        <h4 class="text-xs font-semibold text-white flex items-center gap-1.5 shrink-0">
+          <i data-lucide="sparkles" class="w-4 h-4 text-cyberCyan"></i>Live Speech Coach
+        </h4>
+        <div class="flex-grow overflow-y-auto pr-1 space-y-2 text-[11px] leading-relaxed text-gray-400" id="copilot-suggestions-feed">
+          <!-- Live coach alerts -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scorecard Assessment Screen (Hidden initially) -->
+  <div id="scorecard-screen" class="hidden flex-grow p-10 overflow-y-auto max-h-screen">
+    <div class="max-w-4xl mx-auto space-y-8 pb-10">
+      
+      <!-- Header -->
+      <div class="text-center space-y-2">
+        <div class="w-12 h-12 rounded-xl bg-gradient-cyber flex items-center justify-center mx-auto shadow-lg">
+          <i data-lucide="award" class="w-6 h-6 text-white"></i>
+        </div>
+        <h1 class="text-3xl font-extrabold text-white">Interview Assessment Scorecard</h1>
+        <p class="text-sm text-gray-400">Complete performance evaluation dashboard based on mock inputs.</p>
+      </div>
+
+      <!-- Score widget cards grid -->
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+        <div class="glass-panel p-4 text-center border-l-4 border-l-cyberPurple">
+          <span class="text-[10px] text-gray-500 uppercase block">Overall score</span>
+          <div class="text-2xl font-bold text-white mt-1" id="scorecard-overall">--%</div>
+        </div>
+        <div class="glass-panel p-4 text-center border-l-4 border-l-cyberCyan">
+          <span class="text-[10px] text-gray-500 uppercase block">Hiring Readiness</span>
+          <div class="text-2xl font-bold text-cyberCyan mt-1" id="scorecard-readiness">--%</div>
+        </div>
+        <div class="glass-panel p-4 text-center border-l-4 border-l-green-500">
+          <span class="text-[10px] text-gray-500 uppercase block">Technical Score</span>
+          <div class="text-2xl font-bold text-green-400 mt-1" id="scorecard-tech">--%</div>
+        </div>
+        <div class="glass-panel p-4 text-center border-l-4 border-l-yellow-500">
+          <span class="text-[10px] text-gray-500 uppercase block">Communication</span>
+          <div class="text-2xl font-bold text-yellow-400 mt-1" id="scorecard-comm">--%</div>
+        </div>
+        <div class="glass-panel p-4 text-center border-l-4 border-l-blue-500">
+          <span class="text-[10px] text-gray-500 uppercase block">Confidence Score</span>
+          <div class="text-2xl font-bold text-blue-400 mt-1" id="scorecard-conf">--%</div>
+        </div>
+      </div>
+
+      <!-- Main report copy blocks -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Strengths / Weaknesses left -->
+        <div class="md:col-span-2 space-y-6">
+          <div class="glass-panel p-6 space-y-4">
+            <h3 class="font-semibold text-white flex items-center gap-2"><i data-lucide="check-circle" class="w-5 h-5 text-green-400"></i>Strengths Demonstration</h3>
+            <p class="text-xs text-gray-300 leading-relaxed" id="scorecard-strengths-text">
+              Loading strengths details...
+            </p>
+          </div>
+          <div class="glass-panel p-6 space-y-4">
+            <h3 class="font-semibold text-white flex items-center gap-2"><i data-lucide="x-circle" class="w-5 h-5 text-red-400"></i>Identified Weaknesses</h3>
+            <p class="text-xs text-gray-300 leading-relaxed" id="scorecard-weaknesses-text">
+              Loading weaknesses details...
+            </p>
+          </div>
+        </div>
+
+        <!-- Improvements / Actions right -->
+        <div class="md:col-span-1 space-y-6">
+          <div class="glass-panel p-6 space-y-4">
+            <h3 class="font-semibold text-white flex items-center gap-1.5"><i data-lucide="sparkles" class="w-4 h-4 text-cyberPurpleHover"></i>Target Revisions</h3>
+            <p class="text-xs text-gray-300 leading-relaxed" id="scorecard-improvements-text">
+              Loading tips...
+            </p>
+          </div>
+          
+          <div class="glass-panel p-6 bg-white/5 space-y-3">
+            <h4 class="text-xs font-bold text-white">Next Preparation Phase</h4>
+            <p class="text-[10px] text-gray-400">Generate a step-by-step career path roadmap custom fit to repair these specific feedback deficiencies.</p>
+            <button onclick="triggerRoadmapGeneration()" class="glow-btn glow-btn-primary w-full py-2.5 rounded-lg text-xs">
+              Generate 30-Day Roadmap
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Footer buttons -->
+      <div class="flex gap-4 border-t border-white/5 pt-6">
+        <a href="dashboard.html" class="glow-btn glow-btn-accent w-1/2 py-3 rounded-xl text-xs text-center">
+          <i data-lucide="layout-dashboard" class="w-4 h-4 mr-1.5 inline-block"></i>Return to Dashboard
+        </a>
+        <button onclick="window.print()" class="glow-btn glow-btn-primary w-1/2 py-3 rounded-xl text-xs">
+          <i data-lucide="printer" class="w-4 h-4 mr-1.5 inline-block"></i>Print PDF Report
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Shared Javascript Modules -->
+  <script src="app.js"></script>
+  <script src="copilot.js"></script>
+
+  <!-- Local UI Controller for Interview Room -->
+  <script>
+    let activeInterview = null;
+    let recognition = null;
+    let isRecording = false;
+
+    // Toggle Help texts during setup
+    const HELP_INFO = {
+      Technical: {
+        title: "Technical Interview Mode",
+        desc: "Focuses on framework lifecycles, memory tradeoffs, and advanced conceptual architectures. Evaluates technical depth."
+      },
+      "HR & Behavioral": {
+        title: "HR & Behavioral Mode",
+        desc: "Focuses on leadership traits, conflict resolution, company values, and structure answers using the STAR method (Situation, Task, Action, Result)."
+      },
+      "System Design": {
+        title: "System Design Mode",
+        desc: "Focuses on high-availability structures, caching strategies, horizontal/vertical scaling, sharding, databases, and microservices tradeoffs."
+      },
+      Coding: {
+        title: "Coding Mode (Monaco IDE Active)",
+        desc: "Injects a side-by-side Monaco Editor. AI evaluates time/space complexity, functional bugs, and modular clean coding patterns."
+      }
+    };
+
+    function toggleTypeHelp(type) {
+      const info = HELP_INFO[type] || HELP_INFO.Technical;
+      document.getElementById("setup-help-title").innerText = info.title;
+      document.getElementById("setup-help-desc").innerText = info.desc;
+    }
+
+    // Initialize session
+    function verifySession() {
+      const store = window.appStore;
+      if (!store.user) {
+        window.location.href = "index.html";
+        return;
+      }
+
+      // Check URL parameters for view-only or resume-only
+      const urlParams = new URLSearchParams(window.location.search);
+      const viewId = urlParams.get("view");
+      const resumeId = urlParams.get("resume");
+
+      if (viewId) {
+        const past = store.interviews.find(i => i.id === viewId);
+        if (past) {
+          showScorecardScreen(past);
+          return;
+        }
+      }
+
+      if (resumeId) {
+        const past = store.interviews.find(i => i.id === resumeId);
+        if (past) {
+          activeInterview = past;
+          document.getElementById("setup-overlay").classList.add("hidden");
+          resumeActiveSession();
+          return;
+        }
+      }
+
+      // Render initial setup helper
+      toggleTypeHelp("Technical");
+    }
+
+    async function startInterviewSession() {
+      const role = document.getElementById("setup-role").value.trim() || "Software Engineer";
+      const experience = document.getElementById("setup-experience").value;
+      const type = document.getElementById("setup-type").value;
+      const difficulty = document.getElementById("setup-difficulty").value;
+
+      if (!role) return alert("Please specify a target role first.");
+
+      // Create new interview session
+      activeInterview = window.appStore.createInterview(role, experience, type, difficulty);
+
+      // Hide overlay
+      document.getElementById("setup-overlay").classList.add("hidden");
+
+      // Configure stage layouts
+      configureArenaStageLayout(type);
+
+      // Initialize speech recognition
+      initSpeechEngine();
+      window.copilotEngine.startSession();
+      renderCopilotStats();
+
+      // Trigger first question loader
+      appendSystemMessage("AI Coach is loading question details...");
+
+      try {
+        const first = await window.GeminiService.getNextQuestion(activeInterview);
+        
+        // Clear loader and insert actual question
+        clearLastSystemMessage();
+        window.appStore.addMessage(activeInterview.id, "AI", first.question);
+        appendMessageBubble("AI", first.question);
+
+        // Speech synthesis trigger
+        triggerQuestionVoice(first.question);
+
+      } catch (e) {
+        console.error(e);
+        clearLastSystemMessage();
+        appendSystemMessage("⚠️ Failed to load first question. Check settings and API configuration.");
+      }
+    }
+
+    function resumeActiveSession() {
+      configureArenaStageLayout(activeInterview.type);
+      initSpeechEngine();
+      window.copilotEngine.startSession();
+      renderCopilotStats();
+
+      // Load all past chat bubbles
+      activeInterview.messages.forEach(msg => {
+        appendMessageBubble(msg.sender, msg.text);
+      });
+    }
+
+    function configureArenaStageLayout(type) {
+      document.getElementById("header-type").innerText = type.toUpperCase();
+      document.getElementById("header-role").innerText = `${activeInterview.role} (${activeInterview.difficulty})`;
+
+      const chatPanel = document.getElementById("chat-stage-panel");
+      const editorPanel = document.getElementById("editor-stage-panel");
+
+      if (type === "Coding") {
+        // Split screen: 50% chat, 50% editor
+        chatPanel.className = "w-1/2 flex flex-col h-full overflow-hidden border-r border-white/5";
+        editorPanel.className = "w-1/2 flex flex-col h-full overflow-hidden";
+        
+        // Initialize Monaco Editor
+        setTimeout(initMonacoEditor, 300);
+      } else {
+        // Full screen chat
+        chatPanel.className = "w-full flex flex-col h-full overflow-hidden";
+        editorPanel.className = "w-0 flex flex-col h-full overflow-hidden border-l-0";
+      }
+    }
+
+    // Monaco CDN Initializer
+    let monacoEditor = null;
+    function initMonacoEditor() {
+      if (window.monacoEditorInstance) return;
+
+      require.config({ paths: { 'vs': 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.39.0/min/vs' }});
+      require(['vs/editor/editor.main'], function() {
+        window.monacoEditorInstance = monaco.editor.create(document.getElementById('monaco-container'), {
+          value: `// Write your algorithmic solution here\nfunction solveProblem() {\n  // your code\n}`,
+          language: 'javascript',
+          theme: 'vs-dark',
+          automaticLayout: true,
+          fontSize: 12,
+          minimap: { enabled: false }
+        });
+        monacoEditor = window.monacoEditorInstance;
+      });
+    }
+
+    function switchEditorLanguage(lang) {
+      if (!monacoEditor) return;
+      const model = monacoEditor.getModel();
+      monaco.editor.setModelLanguage(model, lang);
+    }
+
+    // Speech-to-text hooks
+    function initSpeechEngine() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        document.getElementById("pacing-status-tip").innerText = "Speech input not supported. Please type.";
+        return;
+      }
+
+      recognition = new SpeechRecognition();
+      recognition.continuous = true;
+      recognition.interimResults = true;
+      recognition.lang = 'en-US';
+
+      recognition.onstart = () => {
+        isRecording = true;
+        document.getElementById("mic-icon").setAttribute("data-lucide", "mic-off");
+        document.getElementById("mic-icon").classList.add("text-red-400");
+        document.getElementById("pacing-status-tip").innerText = "🎤 Listening... speak clearly.";
+        lucide.createIcons();
+      };
+
+      recognition.onresult = (event) => {
+        let interimTranscript = '';
+        let finalTranscript = '';
+
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+          if (event.results[i].isFinal) {
+            finalTranscript += event.results[i][0].transcript;
+          } else {
+            interimTranscript += event.results[i][0].transcript;
+          }
+        }
+
+        const input = document.getElementById("user-input-box");
+        const currentText = (input.value + " " + finalTranscript + " " + interimTranscript).trim();
+        
+        // Update copilot
+        window.copilotEngine.analyzeText(currentText);
+      };
+
+      recognition.onend = () => {
+        isRecording = false;
+        document.getElementById("mic-icon").setAttribute("data-lucide", "mic");
+        document.getElementById("mic-icon").classList.remove("text-red-400");
+        document.getElementById("pacing-status-tip").innerText = "Speech offline. Press Mic to start.";
+        lucide.createIcons();
+      };
+    }
+
+    function toggleSpeechRecognition() {
+      if (!recognition) return alert("Speech recognition not supported in your browser.");
+      if (isRecording) {
+        recognition.stop();
+      } else {
+        document.getElementById("user-input-box").value = "";
+        recognition.start();
+      }
+    }
+
+    // Copilot Telemetry Listeners
+    window.addEventListener("copilot-update", (e) => {
+      renderCopilotStats();
+    });
+
+    function renderCopilotStats() {
+      const copilot = window.copilotEngine;
+      
+      // Draw gauge
+      copilot.drawConfidenceGauge("copilot-confidence-canvas");
+
+      // Update WPM
+      document.getElementById("copilot-wpm-text").innerText = `${copilot.currentWPM} WPM`;
+      
+      // Update WPM progress bar (cap WPM visual representation at 200)
+      const wpmPercent = Math.min(100, Math.round((copilot.currentWPM / 200) * 100));
+      const wpmBar = document.getElementById("copilot-wpm-bar");
+      wpmBar.style.width = `${wpmPercent}%`;
+      
+      // Update color based on optimal range (110-160)
+      if (copilot.currentWPM >= 110 && copilot.currentWPM <= 160) {
+        wpmBar.className = "bg-green-500 h-full transition-all duration-300";
+      } else if (copilot.currentWPM > 160) {
+        wpmBar.className = "bg-red-400 h-full transition-all duration-300";
+      } else {
+        wpmBar.className = "bg-yellow-500 h-full transition-all duration-300";
+      }
+
+      // Update Live stats summary line
+      document.getElementById("speech-live-telemetry").innerText = `WPM: ${copilot.currentWPM} | Pace: ${copilot.speakingPaceText}`;
+
+      // Update suggestions feed
+      const feed = document.getElementById("copilot-suggestions-feed");
+      feed.innerHTML = "";
+      copilot.liveSuggestions.forEach(sug => {
+        const block = document.createElement("div");
+        block.className = "bg-white/5 border border-white/5 p-2 rounded-lg";
+        block.innerText = sug;
+        feed.appendChild(block);
+      });
+
+      // Update filler words counts grid
+      const fillersGrid = document.getElementById("copilot-fillers-grid");
+      fillersGrid.innerHTML = "";
+      
+      let totalFlagged = 0;
+      Object.keys(copilot.fillerWordCounts).forEach(word => {
+        const count = copilot.fillerWordCounts[word];
+        totalFlagged += count;
+        
+        const pill = document.createElement("div");
+        pill.className = count > 0 
+          ? "bg-red-500/10 border border-red-500/30 text-red-400 p-1.5 rounded text-center font-bold"
+          : "bg-white/5 border border-white/5 text-gray-500 p-1.5 rounded text-center";
+        pill.innerText = `${word}: ${count}`;
+        fillersGrid.appendChild(pill);
+      });
+      document.getElementById("copilot-fillers-total").innerText = `${totalFlagged} Flagged`;
+    }
+
+    // Chat Message Handlers
+    function appendMessageBubble(sender, text) {
+      const container = document.getElementById("chat-messages-container");
+      const wrap = document.createElement("div");
+      
+      if (sender === "AI") {
+        wrap.className = "flex items-start gap-3 text-xs max-w-[85%] self-start";
+        wrap.innerHTML = `
+          <div class="w-8 h-8 rounded-lg bg-cyberPurple/20 text-cyberPurpleHover border border-cyberPurple/30 flex items-center justify-center shrink-0">
+            <i data-lucide="bot" class="w-4 h-4"></i>
+          </div>
+          <div class="bg-white/5 border border-white/5 p-3 rounded-r-xl rounded-bl-xl text-left space-y-1">
+            <span class="font-bold text-cyberCyan block">AI Coach</span>
+            <p class="leading-relaxed whitespace-pre-wrap">${text}</p>
+          </div>
+        `;
+      } else {
+        wrap.className = "flex items-start gap-3 text-xs max-w-[85%] ml-auto justify-end";
+        wrap.innerHTML = `
+          <div class="bg-cyberPurple/20 border border-cyberPurple/30 p-3 rounded-l-xl rounded-br-xl text-left text-white space-y-1">
+            <span class="font-bold text-cyberPurpleHover block">Candidate (You)</span>
+            <p class="leading-relaxed whitespace-pre-wrap">${text}</p>
+          </div>
+          <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0 font-bold text-white uppercase">
+            ${window.appStore.user.name.charAt(0)}
+          </div>
+        `;
+      }
+
+      container.appendChild(wrap);
+      container.scrollTop = container.scrollHeight;
+      lucide.createIcons();
+    }
+
+    function appendSystemMessage(text) {
+      const container = document.getElementById("chat-messages-container");
+      const bubble = document.createElement("div");
+      bubble.id = "system-loading-message";
+      bubble.className = "mx-auto bg-white/5 border border-white/5 py-2 px-4 rounded-full text-[10px] text-gray-500 flex items-center gap-2 max-w-xs justify-center";
+      bubble.innerHTML = `
+        <div class="w-2 h-2 rounded-full bg-cyberCyan animate-ping"></div>
+        <span>${text}</span>
+      `;
+      container.appendChild(bubble);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function clearLastSystemMessage() {
+      const el = document.getElementById("system-loading-message");
+      if (el) el.remove();
+    }
+
+    function triggerQuestionVoice(text) {
+      const voiceEnabled = document.getElementById("voice-enable-cb").checked;
+      if (voiceEnabled) {
+        window.VoiceAssistant.speak(text);
+      }
+    }
+
+    // Submit Response action
+    async function submitResponse() {
+      const box = document.getElementById("user-input-box");
+      const responseText = box.value.trim();
+
+      if (!responseText) return alert("Please type or speak an answer first.");
+
+      if (isRecording && recognition) {
+        recognition.stop();
+      }
+
+      // Stop speech synthesis if playing
+      window.VoiceAssistant.stop();
+
+      // Save message details
+      const codeSol = (activeInterview.type === "Coding" && monacoEditor) ? monacoEditor.getValue() : null;
+      const speechMetrics = {
+        wpm: window.copilotEngine.currentWPM,
+        fillerCount: Object.values(window.copilotEngine.fillerWordCounts).reduce((a, b) => a + b, 0)
+      };
+
+      window.appStore.addMessage(activeInterview.id, "USER", responseText, codeSol, speechMetrics);
+      appendMessageBubble("USER", responseText);
+      
+      // Clear inputs
+      box.value = "";
+      window.copilotEngine.startSession();
+
+      // Show loader
+      appendSystemMessage("AI is reviewing response metrics...");
+
+      try {
+        const result = await window.GeminiService.getNextQuestion(activeInterview, responseText);
+        
+        clearLastSystemMessage();
+
+        // Display live assessment evaluation metrics
+        if (result.evaluation) {
+          const evalBox = document.getElementById("live-evaluation-alert");
+          evalBox.classList.remove("hidden");
+          
+          const scores = result.evaluation;
+          document.getElementById("live-eval-scores").innerText = `Scores: Clarity: ${scores.ClarityScore}% | Technical: ${scores.TechnicalScore}% | Confidence: ${scores.ConfidenceScore}%`;
+          document.getElementById("live-eval-strengths").innerHTML = `<strong>Strengths:</strong> ${scores.Strengths}`;
+          document.getElementById("live-eval-improved").innerHTML = `<strong>Model Response:</strong> ${scores.ImprovedAnswer}`;
+          
+          // Save evaluation to last message
+          const messages = activeInterview.messages;
+          if (messages.length > 0) {
+            messages[messages.length - 1].evaluation = JSON.stringify(scores);
+            window.appStore.saveState();
+          }
+        }
+
+        // Add next question to Chat
+        window.appStore.addMessage(activeInterview.id, "AI", result.question);
+        appendMessageBubble("AI", result.question);
+        
+        triggerQuestionVoice(result.question);
+
+      } catch (e) {
+        console.error(e);
+        clearLastSystemMessage();
+        appendSystemMessage("⚠️ Connection error. AI Coach could not process response. Retry.");
+      }
+    }
+
+    // Trigger Code Review button inside editor stage
+    async function triggerCodeReview() {
+      if (!monacoEditor) return;
+      const code = monacoEditor.getValue();
+      if (!code.trim()) return;
+
+      appendSystemMessage("🔍 AI is auditing code logic & style...");
+
+      try {
+        let resultText = "";
+
+        if (!window.appStore.apiKey) {
+          await new Promise(r => setTimeout(r, 1500));
+          resultText = "**AI Code Review (Mock)**\n\n• **Complexity**: O(N) time, O(1) space.\n• **Bugs**: None detected. Logic looks robust.\n• **Clean Code**: Standard formatting is clean. Use descriptive variable names.";
+        } else {
+          // Use a dedicated text-mode fetch to avoid JSON parse issues
+          const apiKey = window.appStore.apiKey;
+          const isNewFormat = apiKey.startsWith("AQ.");
+          const model = window.appStore.apiModel || "gemini-2.0-flash";
+          const endpoint = isNewFormat
+            ? `https://generativelanguage.googleapis.com/v1/models/${model}:generateContent?key=${apiKey}`
+            : `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+          const payload = {
+            contents: [{ parts: [{ text: `You are a senior code reviewer. Analyze this code thoroughly:\n\nRole context: ${activeInterview.role}\n\nCode:\n${code}\n\nProvide structured review covering: 1) Time & Space Complexity 2) Logic bugs/edge cases 3) Clean code improvements 4) An optimized version. Format in clear markdown bullet points.` }] }],
+            generationConfig: { temperature: 0.4, maxOutputTokens: 800 }
+          };
+          const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+          const data = await res.json();
+          resultText = data.candidates?.[0]?.content?.parts?.[0]?.text || "Code review completed. No issues found.";
+        }
+
+        clearLastSystemMessage();
+        appendMessageBubble("AI", resultText);
+        showToast("✅ Code review complete!", "success");
+        triggerQuestionVoice("Code review complete. Check the feedback in chat.");
+
+      } catch (e) {
+        console.error(e);
+        clearLastSystemMessage();
+        appendSystemMessage("⚠️ Failed to perform code review. Check connection.");
+        showToast("Code review failed: " + e.message, "error");
+      }
+    }
+
+    // End Interview Session
+    async function endInterviewSession() {
+      if (!activeInterview) return;
+
+      if (confirm("Are you sure you want to complete this interview session? This will compile your final scorecard report.")) {
+        // Show loading screen
+        document.getElementById("split-editor-chat-wrapper").classList.add("hidden");
+        document.getElementById("copilot-telemetry-sidebar").classList.add("hidden");
+        document.getElementById("arena-stage").innerHTML = `
+          <div class="flex-grow flex flex-col items-center justify-center p-12 text-center space-y-4">
+            <div class="ai-wave-container">
+              <div class="ai-wave-bar"></div>
+              <div class="ai-wave-bar"></div>
+              <div class="ai-wave-bar"></div>
+              <div class="ai-wave-bar"></div>
+              <div class="ai-wave-bar"></div>
+            </div>
+            <h3 class="text-xl font-bold text-white">Compiling Scorecard Assessment...</h3>
+            <p class="text-xs text-gray-500">Gemini is auditing transcript performance and calculating aggregate ratings...</p>
+          </div>
+        `;
+
+        try {
+          const report = await window.GeminiService.getFinalReport(activeInterview);
+          
+          // Save to DB
+          window.appStore.updateInterviewScores(activeInterview.id, report, report.feedback);
+          
+          // Redirect or display report
+          showScorecardScreen(activeInterview);
+
+        } catch (e) {
+          console.error(e);
+          alert("Could not generate report: " + e.message);
+          window.location.href = "dashboard.html";
+        }
+      }
+    }
+
+    function showScorecardScreen(interview) {
+      // Hide entire arena
+      document.getElementById("interview-arena").classList.add("hidden");
+      document.getElementById("setup-overlay").classList.add("hidden");
+      
+      const screen = document.getElementById("scorecard-screen");
+      screen.classList.remove("hidden");
+
+      // Update text details
+      document.getElementById("scorecard-overall").innerText = `${interview.overallScore}%`;
+      document.getElementById("scorecard-readiness").innerText = `${interview.readinessScore}%`;
+      document.getElementById("scorecard-tech").innerText = `${interview.techScore}%`;
+      document.getElementById("scorecard-comm").innerText = `${interview.commScore}%`;
+      document.getElementById("scorecard-conf").innerText = `${interview.confScore}%`;
+
+      const fb = JSON.parse(interview.feedback);
+      document.getElementById("scorecard-strengths-text").innerText = fb.strengths || "Good basic understanding.";
+      document.getElementById("scorecard-weaknesses-text").innerText = fb.weaknesses || "Review speed pacing.";
+      document.getElementById("scorecard-improvements-text").innerText = fb.improvements || "Practice structure response framework.";
+    }
+
+    // Roadmap Generation hook from report page
+    async function triggerRoadmapGeneration() {
+      const summary = `Candidate completed mock interview for role: ${activeInterview.role}. Scores: Tech:${activeInterview.techScore}%, Communication:${activeInterview.commScore}%, Overall:${activeInterview.overallScore}%. Feedback strengths: ${document.getElementById("scorecard-strengths-text").innerText}`;
+      
+      // Navigate to roadmaps page passing target data
+      window.location.href = `roadmaps.html?generate=${encodeURIComponent(activeInterview.role)}&summary=${encodeURIComponent(summary)}`;
+    }
+
+    // Global Toast Notification
+    function showToast(message, type = "info") {
+      const existing = document.getElementById("ace-toast");
+      if (existing) existing.remove();
+
+      const colors = {
+        success: "bg-green-500/20 border-green-500/40 text-green-300",
+        error:   "bg-red-500/20 border-red-500/40 text-red-300",
+        info:    "bg-cyberCyan/10 border-cyberCyan/30 text-cyberCyan"
+      };
+
+      const toast = document.createElement("div");
+      toast.id = "ace-toast";
+      toast.className = `fixed bottom-6 right-6 z-[9999] glass-panel border px-5 py-3 text-xs font-semibold rounded-xl shadow-2xl flex items-center gap-3 ${colors[type] || colors.info}`;
+      toast.style.cssText = "animation: fadeInUp 0.4s cubic-bezier(0.16,1,0.3,1) forwards;";
+      toast.innerHTML = `<span>${message}</span>`;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 4000);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      verifySession();
+      lucide.createIcons();
+      // Page fade-in
+      document.body.style.opacity = "0";
+      document.body.style.transition = "opacity 0.5s ease";
+      requestAnimationFrame(() => { document.body.style.opacity = "1"; });
+    });
+  </script>
+</body>
+</html>

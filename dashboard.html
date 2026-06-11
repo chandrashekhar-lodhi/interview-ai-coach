@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - InterviewAce AI</title>
+  <!-- Tailwind Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cyberDarker: '#030712',
+            cyberDark: '#0f172a',
+            cyberPurple: '#7c3aed',
+            cyberPurpleHover: '#8b5cf6',
+            cyberCyan: '#06b6d4'
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="bg-cyberDarker text-gray-300 min-h-screen flex relative">
+  <!-- Sidebar Navigation -->
+  <aside class="w-64 border-r border-white/5 bg-cyberDarker p-6 flex flex-col justify-between hidden md:flex shrink-0">
+    <div class="space-y-8">
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-2 text-white font-bold text-xl tracking-tight">
+        <div class="w-8 h-8 rounded-lg bg-gradient-cyber flex items-center justify-center">
+          <i data-lucide="brain" class="w-5 h-5 text-white"></i>
+        </div>
+        <span>Interview<span class="text-cyberCyan">Ace</span></span>
+      </a>
+
+      <!-- Navigation links -->
+      <nav class="space-y-2">
+        <a href="dashboard.html" class="sidebar-link active">
+          <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="interview.html" class="sidebar-link">
+          <i data-lucide="video" class="w-5 h-5"></i>
+          <span>Practice Session</span>
+        </a>
+        <a href="resume.html" class="sidebar-link">
+          <i data-lucide="file-check" class="w-5 h-5"></i>
+          <span>Resume Analyzer</span>
+        </a>
+        <a href="roadmaps.html" class="sidebar-link">
+          <i data-lucide="route" class="w-5 h-5"></i>
+          <span>Career Roadmaps</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- User profile card footer -->
+    <div class="border-t border-white/5 pt-4 space-y-4">
+      <!-- Gemini API Key configuration quick status -->
+      <div class="glass-panel p-3 bg-white/5 rounded-lg space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <span class="text-gray-400">Gemini Live Engine</span>
+          <span id="api-status-badge" class="w-2 h-2 rounded-full bg-yellow-500"></span>
+        </div>
+        <button onclick="openApiKeyModal()" class="w-full text-left text-[11px] text-cyberCyan hover:underline block truncate" id="api-status-text">
+          Configure API Key
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-cyberPurple/30 flex items-center justify-center font-bold text-white text-sm" id="user-avatar">
+            U
+          </div>
+          <div class="truncate max-w-[110px]">
+            <div class="text-sm font-semibold text-white truncate" id="user-name">User Profile</div>
+            <div class="text-[10px] text-gray-500 truncate" id="user-email">email@domain.com</div>
+          </div>
+        </div>
+        <button onclick="handleLogout()" class="p-2 text-gray-400 hover:text-red-400 hover:bg-white/5 rounded-lg transition" title="Log Out">
+          <i data-lucide="log-out" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile header for mobile responsiveness -->
+  <div class="md:hidden fixed top-0 left-0 right-0 z-30 bg-cyberDarker border-b border-white/5 p-4 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2 text-white font-bold text-lg">
+      <div class="w-7 h-7 rounded-lg bg-gradient-cyber flex items-center justify-center">
+        <i data-lucide="brain" class="w-4 h-4 text-white"></i>
+      </div>
+      <span>InterviewAce</span>
+    </a>
+    <div class="flex gap-2">
+      <a href="interview.html" class="p-2 bg-cyberPurple/20 text-cyberPurpleHover rounded border border-cyberPurple/30" title="Start Session"><i data-lucide="video" class="w-5 h-5"></i></a>
+      <a href="resume.html" class="p-2 bg-white/5 rounded" title="Resume"><i data-lucide="file-check" class="w-5 h-5"></i></a>
+      <a href="roadmaps.html" class="p-2 bg-white/5 rounded" title="Roadmaps"><i data-lucide="route" class="w-5 h-5"></i></a>
+      <button onclick="handleLogout()" class="p-2 text-gray-400 hover:text-red-400"><i data-lucide="log-out" class="w-5 h-5"></i></button>
+    </div>
+  </div>
+
+  <!-- Main Content Area -->
+  <main class="flex-grow p-6 md:p-10 pt-20 md:pt-10 overflow-y-auto max-h-screen">
+    <div class="max-w-7xl mx-auto space-y-10">
+      
+      <!-- Greeting and CTA header -->
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div>
+          <h1 class="text-3xl font-bold tracking-tight text-white flex items-center gap-2">
+            Welcome back, <span id="greeting-name" class="text-gradient">Ace</span>!
+          </h1>
+          <p class="text-sm text-gray-400">Track your mock analytics, prepare resumes, and review personalized feedback.</p>
+        </div>
+        <a href="interview.html" class="glow-btn glow-btn-primary px-5 py-3 rounded-lg flex items-center gap-2 text-sm">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          New Prep Session
+        </a>
+      </div>
+
+      <!-- Statistics Widgets Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Widget 1: Hiring Readiness -->
+        <div class="glass-panel p-6 flex items-center justify-between border-l-4 border-l-cyberPurple">
+          <div class="space-y-1">
+            <span class="text-xs text-gray-400 uppercase font-semibold">Hiring Readiness</span>
+            <div class="text-3xl font-extrabold text-white" id="stat-readiness">--%</div>
+            <p class="text-[10px] text-green-400 flex items-center gap-1"><i data-lucide="trending-up" class="w-3 h-3"></i><span>Job Ready</span></p>
+          </div>
+          <div class="w-12 h-12 bg-cyberPurple/10 border border-cyberPurple/20 rounded-xl flex items-center justify-center text-cyberPurpleHover">
+            <i data-lucide="award" class="w-6 h-6"></i>
+          </div>
+        </div>
+
+        <!-- Widget 2: Completed Sessions -->
+        <div class="glass-panel p-6 flex items-center justify-between border-l-4 border-l-cyberCyan">
+          <div class="space-y-1">
+            <span class="text-xs text-gray-400 uppercase font-semibold">Mock Interviews</span>
+            <div class="text-3xl font-extrabold text-white" id="stat-count">0</div>
+            <p class="text-[10px] text-gray-500">Completed assessments</p>
+          </div>
+          <div class="w-12 h-12 bg-cyberCyan/10 border border-cyberCyan/20 rounded-xl flex items-center justify-center text-cyberCyan">
+            <i data-lucide="video" class="w-6 h-6"></i>
+          </div>
+        </div>
+
+        <!-- Widget 3: Resume ATS Score -->
+        <div class="glass-panel p-6 flex items-center justify-between border-l-4 border-l-green-500">
+          <div class="space-y-1">
+            <span class="text-xs text-gray-400 uppercase font-semibold">ATS Resume Match</span>
+            <div class="text-3xl font-extrabold text-white" id="stat-ats">--%</div>
+            <p class="text-[10px] text-gray-500" id="stat-ats-name">No Resume uploaded</p>
+          </div>
+          <div class="w-12 h-12 bg-green-500/10 border border-green-500/20 rounded-xl flex items-center justify-center text-green-400">
+            <i data-lucide="file-text" class="w-6 h-6"></i>
+          </div>
+        </div>
+
+        <!-- Widget 4: Weakness Focal Point -->
+        <div class="glass-panel p-6 flex items-center justify-between border-l-4 border-l-yellow-500">
+          <div class="space-y-1 truncate max-w-[180px]">
+            <span class="text-xs text-gray-400 uppercase font-semibold">Priority Focus Area</span>
+            <div class="text-sm font-bold text-white truncate" id="stat-weakness">Speech Pacing</div>
+            <p class="text-[10px] text-yellow-400">Review model roadmap</p>
+          </div>
+          <div class="w-12 h-12 bg-yellow-500/10 border border-yellow-500/20 rounded-xl flex items-center justify-center text-yellow-400">
+            <i data-lucide="target" class="w-6 h-6"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Block -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Radar Chart Container -->
+        <div class="lg:col-span-5 glass-panel p-6 space-y-4 flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-white">Skill Matrix Scorecard</h3>
+            <p class="text-xs text-gray-500">Performance distribution across key interviewing dimensions.</p>
+          </div>
+          <div class="w-full h-64 flex items-center justify-center relative">
+            <!-- Canvas for Chart.js Radar Chart -->
+            <canvas id="radarChart" class="max-h-full max-w-full"></canvas>
+          </div>
+        </div>
+
+        <!-- Trend Line Chart Container -->
+        <div class="lg:col-span-7 glass-panel p-6 space-y-4 flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-white">Preparation Performance Trend</h3>
+            <p class="text-xs text-gray-500">Mock interview scores across sequential practice sessions.</p>
+          </div>
+          <div class="w-full h-64">
+            <!-- Canvas for Chart.js Trend Chart -->
+            <canvas id="trendChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Past Interviews Session History -->
+      <div class="space-y-6">
+        <div class="flex justify-between items-center">
+          <h3 class="text-xl font-bold text-white flex items-center gap-2">
+            <i data-lucide="history" class="w-5 h-5 text-cyberCyan"></i>
+            Preparation History
+          </h3>
+          <span class="text-xs text-gray-500" id="history-total">2 Total Runs</span>
+        </div>
+
+        <!-- History List -->
+        <div class="space-y-4" id="interviews-history-list">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Settings / API Key modal — UPGRADED WITH LIVE TESTER -->
+  <div id="apikey-modal" class="fixed inset-0 z-50 bg-cyberDarker/80 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="glass-panel p-8 max-w-lg w-full relative space-y-6 animated-border">
+      <button onclick="closeApiKeyModal()" class="absolute right-4 top-4 text-gray-400 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="text-center space-y-2">
+        <div class="w-12 h-12 rounded-xl bg-cyberPurple/10 border border-cyberPurple/30 flex items-center justify-center mx-auto text-cyberPurpleHover">
+          <i data-lucide="key" class="w-6 h-6"></i>
+        </div>
+        <h2 class="text-2xl font-bold">Configure Gemini API Key</h2>
+        <p class="text-xs text-gray-400">Required: A key starting with <code class="text-cyberCyan bg-white/5 px-1.5 py-0.5 rounded">AIzaSy...</code> or <code class="text-cyberCyan bg-white/5 px-1.5 py-0.5 rounded">AQ....</code> from Google AI Studio.</p>
+      </div>
+
+      <!-- Step-by-step guide -->
+      <div class="bg-white/5 border border-white/10 rounded-xl p-4 space-y-2 text-xs text-gray-400">
+        <div class="font-semibold text-white text-sm mb-1 flex items-center gap-2">
+          <i data-lucide="info" class="w-4 h-4 text-cyberCyan"></i>How to get your free API key
+        </div>
+        <ol class="space-y-1.5 list-decimal list-inside leading-relaxed">
+          <li>Go to <a href="https://aistudio.google.com/apikey" target="_blank" class="text-cyberCyan underline hover:text-white">aistudio.google.com/apikey</a></li>
+          <li>Sign in with your Google account</li>
+          <li>Click <strong class="text-white">"Create API Key"</strong></li>
+          <li>Copy the key (starts with <code class="text-cyberCyan">AIzaSy</code> or <code class="text-cyberCyan">AQ.</code>)</li>
+          <li>Paste it below and click <strong class="text-white">Test & Save</strong></li>
+        </ol>
+      </div>
+
+      <div class="space-y-3">
+        <div class="space-y-2">
+          <label class="text-xs font-semibold text-gray-300">Your Gemini API Key</label>
+          <div class="relative">
+            <input type="password" id="api-key-input" class="w-full glass-input text-xs pr-10" placeholder="AIzaSy... or AQ...">
+            <button onclick="toggleKeyVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white" title="Show/hide key">
+              <i data-lucide="eye" class="w-4 h-4" id="eye-icon"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <label class="text-xs font-semibold text-gray-300">Select Model</label>
+          <div class="relative">
+            <select id="api-model-select" class="w-full glass-input text-xs py-2.5 px-3 bg-cyberDarker border border-white/10 rounded-lg text-white appearance-none cursor-pointer focus:outline-none focus:border-cyberCyan">
+              <option value="gemini-2.0-flash">Gemini 2.0 Flash (Recommended - Free Tier)</option>
+              <option value="gemini-2.5-flash">Gemini 2.5 Flash (Newest Flash - Free Tier)</option>
+              <option value="gemini-1.5-flash">Gemini 1.5 Flash (High Quota Fallback - Free Tier)</option>
+              <option value="gemini-1.5-flash-8b">Gemini 1.5 Flash 8B (Fastest / Light - Free Tier)</option>
+              <option value="gemini-2.5-pro">Gemini 2.5 Pro (Complex Tasks - Free Tier)</option>
+              <option value="gemini-1.5-pro">Gemini 1.5 Pro (Stable High Accuracy - Free Tier)</option>
+            </select>
+            <div class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400">
+              <i data-lucide="chevron-down" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <p class="text-[10px] text-gray-400 leading-normal">
+            💡 If your key returns a <code class="text-red-400">limit: 0</code> or quota/billing error on Gemini 2.0, switching to <strong class="text-white">Gemini 1.5 Flash</strong> will bypass it instantly as its free tier has much higher availability.
+          </p>
+        </div>
+
+        <!-- Live test status -->
+        <div id="key-test-status" class="hidden text-xs rounded-lg px-3 py-2 flex items-center gap-2"></div>
+
+        <div class="flex gap-3">
+          <button onclick="closeApiKeyModal()" class="glow-btn glow-btn-accent w-1/3 py-2.5 rounded-lg text-xs">Cancel</button>
+          <button onclick="testAndSaveApiKey()" id="test-save-btn" class="glow-btn glow-btn-primary w-2/3 py-2.5 rounded-lg text-xs flex items-center justify-center gap-2">
+            <i data-lucide="zap" class="w-3.5 h-3.5"></i>Test & Save Key
+          </button>
+        </div>
+        <p class="text-[10px] text-gray-600 text-center">Key is saved only in your browser's localStorage — never on any server.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Javascript Modules -->
+  <script src="app.js"></script>
+
+  <!-- Local UI controller for Dashboard -->
+  <script>
+    let radarChartObj = null;
+    let trendChartObj = null;
+
+    // Check auth session on load
+    function verifySession() {
+      const store = window.appStore;
+      if (!store.user) {
+        // Not logged in, redirect to index
+        window.location.href = "index.html";
+        return;
+      }
+      
+      // Update UI elements
+      document.getElementById("user-name").innerText = store.user.name || "User Name";
+      document.getElementById("user-email").innerText = store.user.email || "email@domain.com";
+      document.getElementById("greeting-name").innerText = store.user.name.split(" ")[0];
+      document.getElementById("user-avatar").innerText = store.user.name.charAt(0).toUpperCase();
+
+      updateApiBadge();
+      renderStatistics();
+      renderInterviewsHistory();
+      renderCharts();
+    }
+
+    function handleLogout() {
+      window.appStore.logout();
+      window.location.href = "index.html";
+    }
+
+    function openApiKeyModal() {
+      document.getElementById("apikey-modal").classList.remove("hidden");
+      const inp = document.getElementById("api-key-input");
+      inp.value = window.appStore.apiKey || "";
+      
+      const modelSelect = document.getElementById("api-model-select");
+      if (modelSelect) {
+        modelSelect.value = window.appStore.apiModel || "gemini-2.0-flash";
+      }
+
+      document.getElementById("key-test-status").classList.add("hidden");
+      lucide.createIcons();
+    }
+
+    function closeApiKeyModal() {
+      document.getElementById("apikey-modal").classList.add("hidden");
+    }
+
+    function toggleKeyVisibility() {
+      const inp = document.getElementById("api-key-input");
+      const icon = document.getElementById("eye-icon");
+      if (inp.type === "password") {
+        inp.type = "text";
+        icon.setAttribute("data-lucide", "eye-off");
+      } else {
+        inp.type = "password";
+        icon.setAttribute("data-lucide", "eye");
+      }
+      lucide.createIcons();
+    }
+
+    async function testAndSaveApiKey() {
+      const key = document.getElementById("api-key-input").value.trim();
+      const model = document.getElementById("api-model-select").value;
+      const statusEl = document.getElementById("key-test-status");
+      const btn = document.getElementById("test-save-btn");
+
+      if (!key) {
+        statusEl.className = "text-xs rounded-lg px-3 py-2 flex items-center gap-2 bg-red-500/10 border border-red-500/30 text-red-400";
+        statusEl.innerHTML = `<i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i><span>Please paste your API key first.</span>`;
+        statusEl.classList.remove("hidden");
+        lucide.createIcons();
+        return;
+      }
+
+      // Show testing state
+      btn.disabled = true;
+      btn.innerHTML = `<span class="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin mr-2"></span>Testing key...`;
+      statusEl.className = "text-xs rounded-lg px-3 py-2 flex items-center gap-2 bg-white/5 border border-white/10 text-gray-400";
+      statusEl.innerHTML = `<i data-lucide="loader" class="w-4 h-4 animate-spin shrink-0"></i><span>Pinging ${model}...</span>`;
+      statusEl.classList.remove("hidden");
+      lucide.createIcons();
+
+      try {
+        const isNewFormat = key.startsWith("AQ.");
+        const endpoint = isNewFormat
+          ? `https://generativelanguage.googleapis.com/v1/models/${model}:generateContent?key=${key}`
+          : `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`;
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: "Say: OK" }] }], generationConfig: { maxOutputTokens: 5 } })
+        });
+
+        if (res.ok) {
+          // Key works!
+          window.appStore.setApiKey(key);
+          window.appStore.setApiModel(model);
+          statusEl.className = "text-xs rounded-lg px-3 py-2 flex items-center gap-2 bg-green-500/10 border border-green-500/30 text-green-400";
+          statusEl.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4 shrink-0"></i><span>✅ Key verified & saved! ${model} is active.</span>`;
+          lucide.createIcons();
+          updateApiBadge();
+          setTimeout(() => closeApiKeyModal(), 2000);
+        } else {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err?.error?.message || `HTTP ${res.status}`);
+        }
+      } catch (e) {
+        statusEl.className = "text-xs rounded-lg px-3 py-2 flex items-center gap-2 bg-red-500/10 border border-red-500/30 text-red-400";
+        statusEl.innerHTML = `<i data-lucide="x-circle" class="w-4 h-4 shrink-0"></i><span>❌ Invalid key: ${e.message}. Get a valid key from <a href='https://aistudio.google.com/apikey' target='_blank' class='underline text-cyberCyan'>AI Studio</a>.</span>`;
+        lucide.createIcons();
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i data-lucide="zap" class="w-3.5 h-3.5"></i>Test &amp; Save Key`;
+        lucide.createIcons();
+      }
+    }
+
+    function updateApiBadge() {
+      const key = window.appStore.apiKey;
+      const statusBadge = document.getElementById("api-status-badge");
+      const statusText = document.getElementById("api-status-text");
+
+      if (key) {
+        statusBadge.className = "w-2.5 h-2.5 rounded-full bg-green-500";
+        statusText.innerText = "Gemini API Active (Click to Edit)";
+        statusText.classList.add("text-green-400");
+        statusText.classList.remove("text-cyberCyan");
+      } else {
+        statusBadge.className = "w-2.5 h-2.5 rounded-full bg-yellow-500";
+        statusText.innerText = "Configure API Key (using Mock AI)";
+        statusText.classList.remove("text-green-400");
+        statusText.classList.add("text-cyberCyan");
+      }
+    }
+
+    function renderStatistics() {
+      const store = window.appStore;
+      const completed = store.interviews.filter(i => i.status === "COMPLETED");
+      
+      // Calculated averages
+      let totalReadiness = 0;
+      let totalTech = 0;
+      let totalComm = 0;
+      let totalConf = 0;
+      
+      completed.forEach(i => {
+        totalReadiness += i.readinessScore || 0;
+        totalTech += i.techScore || 0;
+        totalComm += i.commScore || 0;
+        totalConf += i.confScore || 0;
+      });
+
+      const avgReadiness = completed.length > 0 ? Math.round(totalReadiness / completed.length) : "--";
+      document.getElementById("stat-readiness").innerText = avgReadiness !== "--" ? `${avgReadiness}%` : "--";
+      document.getElementById("stat-count").innerText = completed.length;
+
+      // Latest Resume ATS score
+      const latestResume = store.resumes[0];
+      if (latestResume) {
+        document.getElementById("stat-ats").innerText = `${latestResume.atsScore}%`;
+        document.getElementById("stat-ats-name").innerText = latestResume.filename;
+      } else {
+        document.getElementById("stat-ats").innerText = "--%";
+        document.getElementById("stat-ats-name").innerText = "No resume analyzed";
+      }
+
+      // Priority focus area based on weakest score (Mock logic or latest interview evaluation analysis)
+      if (completed.length > 0) {
+        const avgTech = Math.round(totalTech / completed.length);
+        const avgComm = Math.round(totalComm / completed.length);
+        const avgConf = Math.round(totalConf / completed.length);
+        
+        let focus = "Speech Pacing";
+        let lowest = Math.min(avgTech, avgComm, avgConf);
+        if (lowest === avgTech) focus = "System Design & Algorithms";
+        else if (lowest === avgComm) focus = "Clarity & Grammar";
+        else if (lowest === avgConf) focus = "Filler Word Count";
+
+        document.getElementById("stat-weakness").innerText = focus;
+      } else {
+        document.getElementById("stat-weakness").innerText = "Speech Pacing";
+      }
+    }
+
+    function renderInterviewsHistory() {
+      const store = window.appStore;
+      const historyList = document.getElementById("interviews-history-list");
+      historyList.innerHTML = "";
+      
+      document.getElementById("history-total").innerText = `${store.interviews.length} Total Sessions`;
+
+      if (store.interviews.length === 0) {
+        historyList.innerHTML = `
+          <div class="glass-panel p-8 text-center space-y-4">
+            <p class="text-gray-500">You haven't completed any mock interviews yet.</p>
+            <a href="interview.html" class="glow-btn glow-btn-primary px-4 py-2 rounded-lg text-sm inline-block">Start Your First Interview</a>
+          </div>
+        `;
+        return;
+      }
+
+      store.interviews.forEach(int => {
+        const card = document.createElement("div");
+        card.className = "glass-panel p-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 hover:border-cyberPurple/25";
+        
+        const dateStr = new Date(int.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+        
+        // Status indicator
+        const isComplete = int.status === "COMPLETED";
+        const statusBadge = isComplete 
+          ? `<span class="bg-green-500/10 text-green-400 border border-green-500/20 px-2 py-0.5 rounded text-[10px] font-bold">COMPLETED</span>`
+          : `<span class="bg-yellow-500/10 text-yellow-500 border border-yellow-500/20 px-2 py-0.5 rounded text-[10px] font-bold">IN_PROGRESS</span>`;
+        
+        const scoreWidget = isComplete
+          ? `<div class="text-right">
+              <span class="text-xs text-gray-500 block">Overall Score</span>
+              <span class="text-lg font-bold text-white">${int.overallScore}%</span>
+             </div>`
+          : `<div class="text-right">
+              <span class="text-xs text-gray-500 block">Status</span>
+              <span class="text-xs text-yellow-500 font-semibold">Resume Session</span>
+             </div>`;
+
+        // Direct action button
+        const actionBtn = isComplete
+          ? `<a href="interview.html?view=${int.id}" class="glow-btn glow-btn-accent px-4 py-2 rounded-lg text-xs flex items-center gap-1.5"><i data-lucide="eye" class="w-3.5 h-3.5"></i> Scorecard</a>`
+          : `<a href="interview.html?resume=${int.id}" class="glow-btn glow-btn-primary px-4 py-2 rounded-lg text-xs flex items-center gap-1.5"><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i> Resume</a>`;
+
+        card.innerHTML = `
+          <div class="flex items-center gap-4 truncate max-w-lg">
+            <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 shrink-0">
+              <i data-lucide="${int.type === 'Coding' ? 'code' : 'video'}" class="w-5 h-5"></i>
+            </div>
+            <div class="truncate">
+              <div class="flex items-center gap-2 mb-1 flex-wrap">
+                <h4 class="font-semibold text-white text-sm truncate max-w-[220px]">${int.role}</h4>
+                ${statusBadge}
+              </div>
+              <p class="text-xs text-gray-500">${int.type} &bull; ${int.difficulty} &bull; ${dateStr}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-6 self-stretch md:self-auto justify-between border-t border-white/5 md:border-0 pt-3 md:pt-0">
+            ${scoreWidget}
+            ${actionBtn}
+          </div>
+        `;
+        historyList.appendChild(card);
+      });
+      lucide.createIcons();
+    }
+
+    // Chart.js configuration
+    function renderCharts() {
+      const store = window.appStore;
+      const completed = store.interviews.filter(i => i.status === "COMPLETED");
+
+      // Radar Skill matrix values
+      let tech = 75, comm = 78, conf = 72, clarity = 80, speed = 82;
+      
+      if (completed.length > 0) {
+        let totalTech = 0, totalComm = 0, totalConf = 0;
+        completed.forEach(i => {
+          totalTech += i.techScore || 0;
+          totalComm += i.commScore || 0;
+          totalConf += i.confScore || 0;
+        });
+        
+        tech = Math.round(totalTech / completed.length);
+        comm = Math.round(totalComm / completed.length);
+        conf = Math.round(totalConf / completed.length);
+        // clarity & speed simulated or parsed from JSON feedbacks
+        clarity = Math.round((comm + conf) / 2);
+        speed = 80;
+      }
+
+      // 1. Radar Chart Setup
+      const radarCanvas = document.getElementById("radarChart");
+      if (radarChartObj) radarChartObj.destroy();
+      
+      radarChartObj = new Chart(radarCanvas, {
+        type: 'radar',
+        data: {
+          labels: ['Technical Knowledge', 'Communication Clarity', 'Confidence Gauge', 'Vocabulary Range', 'Speech Pace'],
+          datasets: [{
+            label: 'Your Assessment Score',
+            data: [tech, comm, conf, clarity, speed],
+            backgroundColor: 'rgba(124, 58, 237, 0.2)',
+            borderColor: 'rgba(124, 58, 237, 0.8)',
+            pointBackgroundColor: '#06b6d4',
+            pointBorderColor: '#fff',
+            pointHoverBackgroundColor: '#fff',
+            pointHoverBorderColor: 'rgba(124, 58, 237, 1)',
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              angleLines: { color: 'rgba(255, 255, 255, 0.08)' },
+              grid: { color: 'rgba(255, 255, 255, 0.08)' },
+              pointLabels: {
+                color: '#9ca3af',
+                font: { family: 'Inter', size: 10, weight: '500' }
+              },
+              ticks: {
+                backdropColor: 'transparent',
+                color: '#6b7280',
+                font: { size: 9 },
+                stepSize: 20
+              },
+              min: 0,
+              max: 100
+            }
+          },
+          plugins: {
+            legend: { display: false }
+          }
+        }
+      });
+
+      // 2. Trend Line Chart Setup
+      const trendCanvas = document.getElementById("trendChart");
+      if (trendChartObj) trendChartObj.destroy();
+
+      // Get history reversed to display chronological trend
+      const chronological = [...store.interviews].filter(i => i.status === "COMPLETED").reverse();
+      
+      let trendLabels = ['Session 0'];
+      let techTrend = [65];
+      let commTrend = [70];
+      let overallTrend = [68];
+
+      chronological.forEach((int, index) => {
+        trendLabels.push(`Session ${index + 1}`);
+        techTrend.push(int.techScore || 70);
+        commTrend.push(int.commScore || 70);
+        overallTrend.push(int.overallScore || 70);
+      });
+
+      trendChartObj = new Chart(trendCanvas, {
+        type: 'line',
+        data: {
+          labels: trendLabels,
+          datasets: [
+            {
+              label: 'Overall readiness',
+              data: overallTrend,
+              borderColor: 'rgba(6, 182, 212, 1)',
+              backgroundColor: 'rgba(6, 182, 212, 0.05)',
+              tension: 0.3,
+              fill: true,
+              borderWidth: 2
+            },
+            {
+              label: 'Technical score',
+              data: techTrend,
+              borderColor: 'rgba(124, 58, 237, 0.8)',
+              borderDash: [5, 5],
+              tension: 0.3,
+              borderWidth: 1.5
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              grid: { color: 'rgba(255, 255, 255, 0.04)' },
+              ticks: { color: '#6b7280', font: { size: 10 } }
+            },
+            y: {
+              grid: { color: 'rgba(255, 255, 255, 0.04)' },
+              ticks: { color: '#6b7280', font: { size: 10 } },
+              min: 40,
+              max: 100
+            }
+          },
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: {
+                color: '#9ca3af',
+                font: { family: 'Inter', size: 10 }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // Bind checks
+    window.addEventListener("DOMContentLoaded", () => {
+      verifySession();
+    });
+  </script>
+</body>
+</html>

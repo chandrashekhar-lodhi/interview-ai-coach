@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Analyzer & ATS Checker - InterviewAce AI</title>
+  <!-- Tailwind Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cyberDarker: '#030712',
+            cyberDark: '#0f172a',
+            cyberPurple: '#7c3aed',
+            cyberPurpleHover: '#8b5cf6',
+            cyberCyan: '#06b6d4'
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="bg-cyberDarker text-gray-300 min-h-screen flex relative">
+  <!-- Sidebar Navigation -->
+  <aside class="w-64 border-r border-white/5 bg-cyberDarker p-6 flex flex-col justify-between hidden md:flex shrink-0">
+    <div class="space-y-8">
+      <a href="index.html" class="flex items-center gap-2 text-white font-bold text-xl tracking-tight">
+        <div class="w-8 h-8 rounded-lg bg-gradient-cyber flex items-center justify-center">
+          <i data-lucide="brain" class="w-5 h-5 text-white"></i>
+        </div>
+        <span>Interview<span class="text-cyberCyan">Ace</span></span>
+      </a>
+
+      <nav class="space-y-2">
+        <a href="dashboard.html" class="sidebar-link">
+          <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="interview.html" class="sidebar-link">
+          <i data-lucide="video" class="w-5 h-5"></i>
+          <span>Practice Session</span>
+        </a>
+        <a href="resume.html" class="sidebar-link active">
+          <i data-lucide="file-check" class="w-5 h-5"></i>
+          <span>Resume Analyzer</span>
+        </a>
+        <a href="roadmaps.html" class="sidebar-link">
+          <i data-lucide="route" class="w-5 h-5"></i>
+          <span>Career Roadmaps</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="border-t border-white/5 pt-4 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-cyberPurple/30 flex items-center justify-center font-bold text-white text-sm" id="user-avatar">
+            U
+          </div>
+          <div class="truncate max-w-[110px]">
+            <div class="text-sm font-semibold text-white truncate" id="user-name">User Profile</div>
+            <div class="text-[10px] text-gray-500 truncate" id="user-email">email@domain.com</div>
+          </div>
+        </div>
+        <button onclick="handleLogout()" class="p-2 text-gray-400 hover:text-red-400 hover:bg-white/5 rounded-lg transition" title="Log Out">
+          <i data-lucide="log-out" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile navigation header -->
+  <div class="md:hidden fixed top-0 left-0 right-0 z-30 bg-cyberDarker border-b border-white/5 p-4 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2 text-white font-bold text-lg">
+      <div class="w-7 h-7 rounded-lg bg-gradient-cyber flex items-center justify-center">
+        <i data-lucide="brain" class="w-4 h-4 text-white"></i>
+      </div>
+      <span>InterviewAce</span>
+    </a>
+    <div class="flex gap-2">
+      <a href="dashboard.html" class="p-2 bg-white/5 rounded" title="Dashboard"><i data-lucide="layout-dashboard" class="w-5 h-5"></i></a>
+      <a href="interview.html" class="p-2 bg-white/5 rounded" title="Practice"><i data-lucide="video" class="w-5 h-5"></i></a>
+      <a href="resume.html" class="p-2 bg-cyberPurple/20 text-cyberPurpleHover rounded border border-cyberPurple/30" title="Resume"><i data-lucide="file-check" class="w-5 h-5"></i></a>
+      <a href="roadmaps.html" class="p-2 bg-white/5 rounded" title="Roadmaps"><i data-lucide="route" class="w-5 h-5"></i></a>
+    </div>
+  </div>
+
+  <!-- Main Content Area -->
+  <main class="flex-grow p-6 md:p-10 pt-20 md:pt-10 overflow-y-auto max-h-screen">
+    <div class="max-w-5xl mx-auto space-y-8">
+      
+      <!-- Page Header -->
+      <div>
+        <h1 class="text-3xl font-bold tracking-tight text-white flex items-center gap-2">
+          <i data-lucide="file-check" class="text-cyberCyan w-8 h-8"></i>
+          Resume ATS Analyzer
+        </h1>
+        <p class="text-sm text-gray-400">Audit your resume for target positions. Uncover critical keywords, formatting flaws, and ATS placement scores.</p>
+      </div>
+
+      <!-- Upload Panel (Visible initially) -->
+      <div id="resume-input-section" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Target Role Setup -->
+        <div class="lg:col-span-4 space-y-6">
+          <div class="glass-panel p-6 space-y-4">
+            <h3 class="font-semibold text-white flex items-center gap-2">
+              <i data-lucide="target" class="w-4 h-4 text-cyberPurpleHover"></i>Target Job Setup
+            </h3>
+            
+            <div class="space-y-4 text-xs">
+              <div class="space-y-1.5">
+                <label class="text-gray-300 font-medium">Target Job Role</label>
+                <input type="text" id="target-role" class="w-full glass-input text-xs" placeholder="e.g. Senior Frontend Engineer" value="Software Engineer">
+              </div>
+              
+              <div class="space-y-1.5">
+                <label class="text-gray-300 font-medium">Analysis Strategy</label>
+                <select id="analysis-difficulty" class="w-full glass-input text-xs">
+                  <option value="Standard ATS Standard">Standard ATS Parser (Strict keyword match)</option>
+                  <option value="Human Recruiter Assessment">Human recruiter filter (Impact & styling audit)</option>
+                  <option value="Aggressive Hackathon Judge">Comprehensive audit (Both combined)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-panel p-6 space-y-3 text-xs leading-relaxed">
+            <h4 class="font-semibold text-white flex items-center gap-1.5">
+              <i data-lucide="shield-check" class="w-4 h-4 text-cyberCyan"></i>Privacy Policy
+            </h4>
+            <p class="text-gray-500">
+              Your resume text is processed completely locally. If you configured your Gemini key in the settings, the text is securely evaluated directly against Google's AI models. No files are saved on external servers.
+            </p>
+          </div>
+        </div>
+
+        <!-- Uploader & Paste Area -->
+        <div class="lg:col-span-8 glass-panel p-6 space-y-6">
+          <h3 class="font-semibold text-white flex items-center gap-2">
+            <i data-lucide="upload-cloud" class="w-5 h-5 text-cyberCyan"></i>Submit Resume Details
+          </h3>
+
+          <!-- Paste text container -->
+          <div class="space-y-3">
+            <label class="text-xs font-semibold text-gray-300 block">Paste Resume Text Content</label>
+            <textarea id="resume-text" class="w-full glass-input text-xs h-72 resize-none" placeholder="Paste the complete text contents of your resume here. Ensure you copy all projects, skills, education, and bullet points..."></textarea>
+          </div>
+
+          <!-- File upload drag drop helper -->
+          <div class="border border-dashed border-white/10 hover:border-cyberCyan/40 rounded-xl p-6 text-center cursor-pointer transition relative" onclick="triggerFileSelect()">
+            <input type="file" id="resume-file-picker" class="hidden" accept=".txt,.md" onchange="handleFileSelected(event)">
+            <div class="space-y-2 text-xs">
+              <i data-lucide="file" class="w-8 h-8 text-gray-500 mx-auto"></i>
+              <p class="font-medium text-gray-300">Or import text from file (.txt, .md)</p>
+              <p class="text-[10px] text-gray-500">Click to browse your computer</p>
+            </div>
+            <span id="file-upload-status" class="absolute bottom-2 right-4 text-[10px] text-green-400"></span>
+          </div>
+
+          <button onclick="startResumeAnalysis()" class="glow-btn glow-btn-primary w-full py-3.5 rounded-xl text-sm flex items-center justify-center gap-2">
+            <i data-lucide="play" class="w-4 h-4"></i>
+            Run ATS Compatibility Assessment
+          </button>
+        </div>
+      </div>
+
+      <!-- Analysis Loader -->
+      <div id="resume-loader-section" class="hidden glass-panel p-12 text-center space-y-6">
+        <div class="ai-wave-container">
+          <div class="ai-wave-bar"></div>
+          <div class="ai-wave-bar"></div>
+          <div class="ai-wave-bar"></div>
+          <div class="ai-wave-bar"></div>
+          <div class="ai-wave-bar"></div>
+        </div>
+        
+        <div class="space-y-2 max-w-sm mx-auto">
+          <h3 class="text-lg font-bold text-white" id="loader-title">Initiating Audit</h3>
+          <p class="text-xs text-gray-500" id="loader-subtitle">Submitting data payload to Gemini API...</p>
+        </div>
+      </div>
+
+      <!-- Report Dashboard (Hidden initially) -->
+      <div id="resume-report-section" class="hidden space-y-8">
+        
+        <!-- Scorecard Card & Skills tags -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+          <!-- Circular Score Card -->
+          <div class="md:col-span-5 glass-panel p-6 flex flex-col items-center justify-center text-center space-y-4 relative">
+            <div class="absolute top-4 left-4 text-[10px] font-bold tracking-widest text-gray-500 uppercase">Audit Result</div>
+            
+            <div class="progress-dial w-36 h-36">
+              <svg width="144" height="144">
+                <defs>
+                  <linearGradient id="cyan-purple-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#7c3aed" />
+                    <stop offset="100%" stop-color="#06b6d4" />
+                  </linearGradient>
+                </defs>
+                <circle class="bg" cx="72" cy="72" r="62"></circle>
+                <!-- 2 * Math.PI * r = 389.55 -> stroke-dashoffset formula = 390 * (1 - score / 100) -->
+                <circle class="fg" cx="72" cy="72" r="62" stroke-dasharray="390" stroke-dashoffset="390" id="report-score-circle"></circle>
+              </svg>
+              <div class="percentage" id="report-score-text">--%</div>
+            </div>
+
+            <div class="space-y-1">
+              <h3 class="text-lg font-extrabold text-white" id="report-score-rating">Fair Fit</h3>
+              <p class="text-xs text-gray-400">Match compatibility compared against target keywords.</p>
+            </div>
+          </div>
+
+          <!-- Skills Cloud Card -->
+          <div class="md:col-span-7 glass-panel p-6 space-y-4">
+            <h3 class="font-semibold text-white flex items-center gap-1.5 border-b border-white/5 pb-2">
+              <i data-lucide="tags" class="w-4 h-4 text-cyberCyan"></i>Identified Competencies
+            </h3>
+            
+            <div class="flex flex-wrap gap-2" id="report-skills-cloud">
+              <!-- tags added here dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Keyword Density Table -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          
+          <!-- Key missing keywords -->
+          <div class="glass-panel p-6 space-y-4 border-t-2 border-t-red-500">
+            <h3 class="font-semibold text-white flex items-center gap-2">
+              <i data-lucide="x-circle" class="w-5 h-5 text-red-400"></i>Missing Keywords (Priority)
+            </h3>
+            <p class="text-xs text-gray-500">Critical technical skills and industry terminology absent from your resume.</p>
+            
+            <div class="flex flex-wrap gap-2 pt-2" id="report-missing-keywords">
+              <!-- tags added dynamically -->
+            </div>
+          </div>
+
+          <!-- Density analysis -->
+          <div class="glass-panel p-6 space-y-4 border-t-2 border-t-green-500">
+            <h3 class="font-semibold text-white flex items-center gap-2">
+              <i data-lucide="activity" class="w-5 h-5 text-green-400"></i>Core Matches & Density
+            </h3>
+            <p class="text-xs text-gray-500">Audit of vocabulary patterns and keyword recurrence.</p>
+            <div class="text-xs text-gray-300 pt-2 leading-relaxed bg-white/5 p-4 border border-white/5 rounded-lg" id="report-density-text">
+              Loading density feedback...
+            </div>
+          </div>
+        </div>
+
+        <!-- Refactoring Recommendations -->
+        <div class="glass-panel p-6 space-y-4">
+          <h3 class="font-semibold text-white flex items-center gap-2 border-b border-white/5 pb-2">
+            <i data-lucide="sparkles" class="w-5 h-5 text-cyberPurpleHover"></i>Recommended Modifications
+          </h3>
+          <p class="text-xs text-gray-500">Actionable revisions to improve content clarity, quantify achievements, and pass strict scanners.</p>
+
+          <ul class="space-y-3 text-xs text-gray-300 list-none" id="report-improvements-list">
+            <!-- bullet points -->
+          </ul>
+        </div>
+
+        <!-- Re-audit buttons -->
+        <div class="flex gap-4">
+          <button onclick="showInputSection()" class="glow-btn glow-btn-accent w-1/2 py-3 rounded-lg text-sm">
+            <i data-lucide="arrow-left" class="w-4 h-4 mr-2 inline-block"></i>Audit Another Resume
+          </button>
+          <a href="interview.html" class="glow-btn glow-btn-primary w-1/2 py-3 rounded-lg text-sm text-center flex items-center justify-center gap-2">
+            Practice Role Mock Interview
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Shared Javascript Modules -->
+  <script src="app.js"></script>
+
+  <!-- Local UI logic for Resume Page -->
+  <script>
+    function verifySession() {
+      const store = window.appStore;
+      if (!store.user) {
+        window.location.href = "index.html";
+        return;
+      }
+      
+      document.getElementById("user-name").innerText = store.user.name || "User Name";
+      document.getElementById("user-email").innerText = store.user.email || "email@domain.com";
+      document.getElementById("user-avatar").innerText = store.user.name.charAt(0).toUpperCase();
+
+      // Check if we already have a generated resume report on file to display immediately
+      const latest = store.resumes[0];
+      if (latest && latest.id !== "mock-res-1") {
+        displayReport(latest);
+      }
+    }
+
+    function handleLogout() {
+      window.appStore.logout();
+      window.location.href = "index.html";
+    }
+
+    // Trigger file input click
+    function triggerFileSelect() {
+      document.getElementById("resume-file-picker").click();
+    }
+
+    function handleFileSelected(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById("resume-text").value = e.target.result;
+        document.getElementById("file-upload-status").innerText = `✓ Loaded ${file.name}`;
+      };
+      reader.readAsText(file);
+    }
+
+    // Run Analysis
+    async function startResumeAnalysis() {
+      const text = document.getElementById("resume-text").value.trim();
+      const targetRole = document.getElementById("target-role").value.trim();
+
+      if (!text) return alert("Please paste or load your resume text first.");
+      if (!targetRole) return alert("Please define a target job role.");
+
+      // Switch screen to loader
+      document.getElementById("resume-input-section").classList.add("hidden");
+      document.getElementById("resume-loader-section").classList.remove("hidden");
+
+      // Dynamic loader labels
+      const title = document.getElementById("loader-title");
+      const subtitle = document.getElementById("loader-subtitle");
+
+      setTimeout(() => { title.innerText = "Extracting Competencies"; subtitle.innerText = "Checking structural grammar and key terms..."; }, 850);
+      setTimeout(() => { title.innerText = "Auditing ATS Match"; subtitle.innerText = "Comparing keyword occurrences against target database..."; }, 1700);
+
+      try {
+        const result = await window.GeminiService.analyzeResume(text, targetRole);
+        
+        // Save to global Store
+        const newResume = {
+          id: "res-" + Math.random().toString(36).substr(2, 9),
+          userId: window.appStore.user.id,
+          filename: `Resume_${targetRole.replace(/\s+/g, '_')}.txt`,
+          parsedText: text,
+          skills: result.skills,
+          atsScore: result.atsScore,
+          feedback: JSON.stringify(result.feedback),
+          createdAt: new Date().toISOString()
+        };
+
+        window.appStore.resumes.unshift(newResume);
+        window.appStore.saveState();
+
+        // Display report
+        displayReport(newResume);
+      } catch (e) {
+        console.error("Resume analysis failed", e);
+        alert("An error occurred during analysis: " + e.message);
+        showInputSection();
+      }
+    }
+
+    function displayReport(resume) {
+      document.getElementById("resume-input-section").classList.add("hidden");
+      document.getElementById("resume-loader-section").classList.add("hidden");
+      document.getElementById("resume-report-section").classList.remove("hidden");
+
+      // Set score values
+      const score = resume.atsScore;
+      document.getElementById("report-score-text").innerText = `${score}%`;
+
+      // Set circular stroke offset (r=62 -> circumference=390)
+      const offset = 390 * (1 - score / 100);
+      document.getElementById("report-score-circle").style.strokeDashoffset = offset;
+
+      // Rating message
+      let rating = "Weak Match";
+      if (score >= 85) rating = "Excellent Match!";
+      else if (score >= 70) rating = "Optimal Match";
+      else if (score >= 50) rating = "Fair Fit";
+      document.getElementById("report-score-rating").innerText = rating;
+
+      // Add skills tags
+      const skillsDiv = document.getElementById("report-skills-cloud");
+      skillsDiv.innerHTML = "";
+      const skillsArray = resume.skills.split(",").map(s => s.trim()).filter(s => s.length > 0);
+      
+      if (skillsArray.length === 0) {
+        skillsDiv.innerHTML = `<span class="text-xs text-gray-500">No core skills identified. Try pasting full sections.</span>`;
+      } else {
+        skillsArray.forEach(skill => {
+          const tag = document.createElement("span");
+          tag.className = "bg-cyberPurple/10 border border-cyberPurple/30 text-white px-3 py-1 rounded-full text-xs font-semibold hover:bg-cyberPurple/20 transition cursor-default";
+          tag.innerText = skill;
+          skillsDiv.appendChild(tag);
+        });
+      }
+
+      // Parse detailed feedback
+      const feedback = JSON.parse(resume.feedback);
+
+      // Add missing keywords
+      const missingDiv = document.getElementById("report-missing-keywords");
+      missingDiv.innerHTML = "";
+      if (feedback.missingKeywords && feedback.missingKeywords.length > 0) {
+        feedback.missingKeywords.forEach(kw => {
+          const tag = document.createElement("span");
+          tag.className = "bg-red-500/10 border border-red-500/25 text-red-400 px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1.5";
+          tag.innerHTML = `<i data-lucide="plus" class="w-3.5 h-3.5"></i> ${kw}`;
+          missingDiv.appendChild(tag);
+        });
+      } else {
+        missingDiv.innerHTML = `<span class="text-xs text-gray-500">No major missing keywords found! Excellent job.</span>`;
+      }
+
+      // Density feedback
+      document.getElementById("report-density-text").innerText = feedback.density || "Keyword density matches standards.";
+
+      // Improvements list
+      const improvementsList = document.getElementById("report-improvements-list");
+      improvementsList.innerHTML = "";
+      if (feedback.improvements && feedback.improvements.length > 0) {
+        feedback.improvements.forEach(imp => {
+          const li = document.createElement("li");
+          li.className = "bg-white/5 border border-white/5 p-3 rounded-lg flex items-start gap-2.5 hover:border-cyberPurple/15 transition";
+          li.innerHTML = `
+            <i data-lucide="check" class="w-4 h-4 text-cyberCyan shrink-0 mt-0.5"></i>
+            <span>${imp}</span>
+          `;
+          improvementsList.appendChild(li);
+        });
+      } else {
+        improvementsList.innerHTML = `<li class="text-xs text-gray-500">No modifications required. Your content is highly competitive!</li>`;
+      }
+
+      lucide.createIcons();
+    }
+
+    function showInputSection() {
+      document.getElementById("resume-report-section").classList.add("hidden");
+      document.getElementById("resume-loader-section").classList.add("hidden");
+      document.getElementById("resume-input-section").classList.remove("hidden");
+      document.getElementById("file-upload-status").innerText = "";
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      verifySession();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

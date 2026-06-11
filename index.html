@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InterviewAce AI - Master Every Interview With AI-Powered Coaching</title>
+  <meta name="description" content="Prepare for tech, behavioral, system design, and coding interviews with real-time AI copilot feedback, speech analytics, and custom learning roadmaps.">
+  <!-- Tailwind Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cyberDarker: '#030712',
+            cyberDark: '#0f172a',
+            cyberPurple: '#7c3aed',
+            cyberPurpleHover: '#8b5cf6',
+            cyberCyan: '#06b6d4'
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="bg-cyberDarker text-gray-300 min-h-screen cyber-grid animated-grid relative mouse-glow-bg">
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] z-[999] bg-gradient-to-r from-cyberPurple via-cyberCyan to-green-400 transition-all duration-75" style="width:0%"></div>
+  <!-- Top glow gradients -->
+  <div class="absolute top-0 left-1/4 w-[600px] h-[300px] bg-cyberPurple/10 rounded-full blur-[120px] pointer-events-none pulse-slow"></div>
+  <div class="absolute top-1/4 right-1/4 w-[500px] h-[300px] bg-cyberCyan/10 rounded-full blur-[120px] pointer-events-none pulse-slow"></div>
+  <!-- Floating Particle halos -->
+  <div class="particle-halo w-72 h-72 bg-cyberPurple/10 top-20 left-10 delay-1"></div>
+  <div class="particle-halo w-96 h-96 bg-cyberCyan/5 top-[60vh] right-10 delay-3"></div>
+
+  <!-- Header Navigation -->
+  <header class="sticky top-0 z-40 w-full glass-panel border-b border-white/5 rounded-none px-6 py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2 text-white font-bold text-xl tracking-tight">
+        <div class="w-8 h-8 rounded-lg bg-gradient-cyber flex items-center justify-center shadow-lg shadow-cyberPurple/20">
+          <i data-lucide="brain" class="w-5 h-5 text-white"></i>
+        </div>
+        <span>Interview<span class="text-cyberCyan">Ace</span> <span class="text-xs bg-cyberPurple/30 text-cyberPurpleHover px-1.5 py-0.5 rounded border border-cyberPurple/40">AI</span></span>
+      </a>
+      
+      <nav class="hidden md:flex items-center gap-8 font-medium" id="main-nav">
+        <a href="#features" data-section="features" class="nav-link hover:text-white transition relative">Features</a>
+        <a href="#how-it-works" data-section="how-it-works" class="nav-link hover:text-white transition relative">How It Works</a>
+        <a href="#testimonials" data-section="testimonials" class="nav-link hover:text-white transition relative">Testimonials</a>
+        <a href="#faq" data-section="faq" class="nav-link hover:text-white transition relative">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <button id="nav-login-btn" onclick="openAuthModal('login')" class="text-white hover:text-cyberCyan transition font-semibold px-4 py-2">Log In</button>
+        <button id="nav-signup-btn" onclick="openAuthModal('signup')" class="glow-btn glow-btn-primary px-5 py-2.5 rounded-lg text-sm">Sign Up Free</button>
+        <a id="dashboard-redirect-btn" href="dashboard.html" class="hidden glow-btn glow-btn-accent px-5 py-2.5 rounded-lg text-sm">Dashboard</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative pt-20 pb-16 px-6 overflow-hidden">
+
+    <!-- Animated Neural Network SVG Background -->
+    <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-30" xmlns="http://www.w3.org/2000/svg" id="neural-svg">
+      <defs>
+        <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#06b6d4" stop-opacity="1"/>
+          <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="nodePurple" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#8b5cf6" stop-opacity="1"/>
+          <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <!-- Neural paths -->
+      <path class="neural-path" d="M100,200 Q400,50 700,300" stroke="#7c3aed" stroke-width="1" fill="none" style="animation-delay:0s"/>
+      <path class="neural-path" d="M50,400 Q350,150 650,450" stroke="#06b6d4" stroke-width="1" fill="none" style="animation-delay:2s"/>
+      <path class="neural-path" d="M200,100 Q500,350 900,200" stroke="#8b5cf6" stroke-width="0.8" fill="none" style="animation-delay:4s"/>
+      <path class="neural-path" d="M0,500 Q300,250 700,480" stroke="#06b6d4" stroke-width="0.6" fill="none" style="animation-delay:6s"/>
+      <path class="neural-path" d="M600,80 Q800,300 1100,150" stroke="#7c3aed" stroke-width="1" fill="none" style="animation-delay:1.5s"/>
+      <path class="neural-path" d="M150,600 Q500,400 900,550" stroke="#8b5cf6" stroke-width="0.8" fill="none" style="animation-delay:3.5s"/>
+      <!-- Pulsing nodes -->
+      <circle class="pulsing-node" cx="100" cy="200" r="4" fill="#06b6d4" style="animation-delay:0s"/>
+      <circle class="pulsing-node primary" cx="700" cy="300" r="5" fill="#8b5cf6" style="animation-delay:1s"/>
+      <circle class="pulsing-node" cx="350" cy="150" r="3" fill="#06b6d4" style="animation-delay:2s"/>
+      <circle class="pulsing-node primary" cx="900" cy="200" r="4" fill="#7c3aed" style="animation-delay:0.5s"/>
+      <circle class="pulsing-node" cx="200" cy="100" r="3" fill="#06b6d4" style="animation-delay:3s"/>
+      <circle class="pulsing-node primary" cx="650" cy="450" r="5" fill="#8b5cf6" style="animation-delay:1.5s"/>
+      <circle class="pulsing-node" cx="50" cy="400" r="4" fill="#06b6d4" style="animation-delay:2.5s"/>
+      <circle class="pulsing-node primary" cx="800" cy="500" r="3" fill="#7c3aed" style="animation-delay:4s"/>
+    </svg>
+
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+      <!-- Hero Copy -->
+      <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+        <!-- Badge -->
+        <div class="reveal-staggered delay-1 inline-flex items-center gap-2 bg-cyberPurple/10 border border-cyberPurple/30 px-3 py-1.5 rounded-full text-xs text-cyberPurpleHover font-semibold float-animation">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-cyberCyan"></i>
+          <span>Next-Gen Real-Time AI Copilot Active</span>
+        </div>
+
+        <!-- Typewriter Headline -->
+        <div class="reveal-staggered delay-2">
+          <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight tracking-tight">
+            <span id="hero-line-1"></span><br>
+            <span class="text-gradient typing-cursor" id="hero-line-2"></span>
+          </h1>
+        </div>
+
+        <p class="reveal-staggered delay-3 text-lg text-gray-400 max-w-2xl mx-auto lg:mx-0">
+          Supercharge your interview prep with real-time speech telemetry, filler-word tracking, ATS resume analytics, customized roadmaps, and adaptive mock interviews powered by Gemini.
+        </p>
+
+        <div class="reveal-staggered delay-4 flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+          <button onclick="openAuthModal('signup')" class="glow-btn glow-btn-primary px-8 py-4 text-base rounded-xl">
+            Start Mock Interview
+          </button>
+          <a href="#demo" class="glow-btn glow-btn-accent px-8 py-4 text-base rounded-xl">
+            Try Instant Demo
+          </a>
+        </div>
+
+        <!-- Trust Indicators -->
+        <div class="reveal-staggered delay-5 pt-2 flex flex-wrap justify-center lg:justify-start gap-6 items-center text-gray-500 text-sm">
+          <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyberCyan"></i><span>No Card Required</span></div>
+          <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyberCyan"></i><span>Instant Feedback</span></div>
+          <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyberCyan"></i><span>Gemini 2.0 Engine</span></div>
+        </div>
+
+        <!-- Animated Statistics Bar -->
+        <div class="reveal-staggered delay-6 pt-4 grid grid-cols-3 gap-4 border-t border-white/5">
+          <div class="text-center lg:text-left">
+            <div class="text-2xl font-extrabold text-white"><span class="counter" data-target="12000">0</span><span class="text-cyberCyan">+</span></div>
+            <div class="text-[11px] text-gray-500 mt-0.5">Interviews Practiced</div>
+          </div>
+          <div class="text-center lg:text-left">
+            <div class="text-2xl font-extrabold text-white"><span class="counter" data-target="96">0</span><span class="text-cyberPurpleHover">%</span></div>
+            <div class="text-[11px] text-gray-500 mt-0.5">Satisfaction Rate</div>
+          </div>
+          <div class="text-center lg:text-left">
+            <div class="text-2xl font-extrabold text-white"><span class="counter" data-target="340">0</span><span class="text-green-400">+</span></div>
+            <div class="text-[11px] text-gray-500 mt-0.5">Offers Secured</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Mini Demo Widget -->
+      <div id="demo" class="lg:col-span-5 relative">
+        <div class="glass-panel p-6 border border-white/10 shadow-2xl relative overflow-hidden animated-border">
+          <div class="absolute -right-20 -top-20 w-40 h-40 bg-cyberCyan/10 rounded-full blur-2xl"></div>
+          
+          <div class="flex items-center justify-between border-b border-white/5 pb-4 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+              <span class="ml-2 text-xs font-semibold tracking-wider text-gray-500 uppercase">Live Practice Engine</span>
+            </div>
+            <div class="bg-cyberPurple/20 border border-cyberPurple/30 text-cyberPurpleHover px-2 py-0.5 rounded text-[10px] font-bold">DEMO MODE</div>
+          </div>
+
+          <!-- Sandbox Area -->
+          <div id="demo-box" class="space-y-4">
+            <!-- Starting Panel -->
+            <div id="demo-start-panel" class="py-8 text-center space-y-4">
+              <div class="w-16 h-16 rounded-full bg-cyberPurple/10 border border-cyberPurple/30 flex items-center justify-center mx-auto text-cyberPurpleHover">
+                <i data-lucide="mic" class="w-8 h-8"></i>
+              </div>
+              <h3 class="text-lg font-bold">Experience AI Interviewing</h3>
+              <p class="text-sm text-gray-400">Answer one professional interview question. We will analyze your pacing, fillers, and confidence instantly!</p>
+              <button onclick="startDemo()" class="glow-btn glow-btn-primary w-full py-3 rounded-lg">Try 1-Question Mock Demo</button>
+            </div>
+
+            <!-- Chat Panel -->
+            <div id="demo-chat-panel" class="hidden space-y-4">
+              <div class="h-48 overflow-y-auto space-y-3 pr-2 text-sm" id="demo-messages">
+                <!-- AI greeting -->
+              </div>
+              
+              <!-- User Input UI -->
+              <div class="border-t border-white/5 pt-3 space-y-2">
+                <div class="flex gap-2">
+                  <textarea id="demo-user-input" class="w-full glass-input text-xs resize-none h-14" placeholder="Type or click the microphone to speak your answer..."></textarea>
+                  <button id="demo-mic-btn" onclick="toggleDemoSpeech()" class="p-3 bg-white/5 border border-white/10 hover:border-cyberCyan text-white rounded-lg flex items-center justify-center transition">
+                    <i data-lucide="mic" class="w-5 h-5 text-gray-400" id="demo-mic-icon"></i>
+                  </button>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-gray-500">
+                  <span id="demo-copilot-status">Copilot monitoring offline.</span>
+                  <button onclick="submitDemoAnswer()" class="glow-btn glow-btn-primary px-4 py-2 rounded-md">Submit Answer</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Loader Panel -->
+            <div id="demo-loading-panel" class="hidden py-8 text-center space-y-3">
+              <div class="ai-wave-container">
+                <div class="ai-wave-bar"></div>
+                <div class="ai-wave-bar"></div>
+                <div class="ai-wave-bar"></div>
+                <div class="ai-wave-bar"></div>
+                <div class="ai-wave-bar"></div>
+              </div>
+              <p class="text-sm text-gray-400 font-semibold" id="demo-loader-text">Analyzing answer structure...</p>
+            </div>
+
+            <!-- Feedback Panel -->
+            <div id="demo-feedback-panel" class="hidden space-y-4">
+              <h3 class="text-md font-bold text-white flex items-center gap-2 border-b border-white/5 pb-2">
+                <i data-lucide="award" class="text-cyberCyan w-5 h-5"></i>
+                Instant Performance Analytics
+              </h3>
+              
+              <div class="grid grid-cols-2 gap-3">
+                <div class="bg-white/5 border border-white/5 p-3 rounded-lg text-center">
+                  <div class="text-xs text-gray-400 uppercase">Clarity Score</div>
+                  <div class="text-xl font-bold text-white" id="demo-score-clarity">--</div>
+                </div>
+                <div class="bg-white/5 border border-white/5 p-3 rounded-lg text-center">
+                  <div class="text-xs text-gray-400 uppercase">Speaking Speed</div>
+                  <div class="text-xl font-bold text-cyberPurpleHover" id="demo-score-wpm">--</div>
+                </div>
+              </div>
+
+              <div class="space-y-2 text-xs">
+                <p><strong class="text-green-400">Strengths:</strong> <span id="demo-feedback-strengths"></span></p>
+                <p><strong class="text-red-400">Tips:</strong> <span id="demo-feedback-weaknesses"></span></p>
+              </div>
+
+              <div class="flex gap-2">
+                <button onclick="resetDemo()" class="glow-btn glow-btn-accent w-1/2 py-2.5 rounded-lg text-xs">Try Again</button>
+                <button onclick="openAuthModal('signup')" class="glow-btn glow-btn-primary w-1/2 py-2.5 rounded-lg text-xs">Unlock All Features</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Grid -->
+  <section id="features" class="py-24 px-6 border-t border-white/5">
+    <div class="max-w-7xl mx-auto space-y-12">
+      <div class="text-center space-y-4 scroll-reveal">
+        <div class="inline-block text-xs font-bold tracking-widest uppercase text-cyberCyan bg-cyberCyan/10 border border-cyberCyan/20 px-3 py-1 rounded-full mb-2">Platform Capabilities</div>
+        <h2 class="text-3xl md:text-5xl font-bold">Unmatched <span class="text-gradient">AI Preparatory</span> Tooling</h2>
+        <p class="text-gray-400 max-w-2xl mx-auto">Professional coaching models built on high-end conversational telemetry engines — engineered for top-tier results.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Feature 1 -->
+        <div class="scroll-reveal glass-panel p-6 group hover:-translate-y-2 transition-all duration-300" style="--delay:0ms">
+          <div class="w-12 h-12 rounded-xl bg-cyberPurple/10 border border-cyberPurple/30 flex items-center justify-center text-cyberPurpleHover mb-6 group-hover:bg-cyberPurple/25 group-hover:shadow-lg group-hover:shadow-cyberPurple/20 transition-all">
+            <i data-lucide="mic" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3 group-hover:text-white transition-colors">Adaptive Mock Interviews</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">AI interviewers adapt to your experience, role, and industry. Handles Technical, System Design, HR, and Behavioral tracks.</p>
+          <div class="mt-4 flex items-center gap-1 text-xs text-cyberCyan opacity-0 group-hover:opacity-100 transition-opacity">
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i><span>Start practicing</span>
+          </div>
+        </div>
+        <!-- Feature 2 -->
+        <div class="scroll-reveal glass-panel p-6 group hover:-translate-y-2 transition-all duration-300" style="--delay:80ms">
+          <div class="w-12 h-12 rounded-xl bg-cyberCyan/10 border border-cyberCyan/30 flex items-center justify-center text-cyberCyan mb-6 group-hover:bg-cyberCyan/25 group-hover:shadow-lg group-hover:shadow-cyberCyan/20 transition-all">
+            <i data-lucide="gauge" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3 group-hover:text-white transition-colors">AI Interview Copilot</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Hackathon-winning real-time telemetry sidebar. Live WPM detection, filler word flagging, and confidence index gauge.</p>
+          <div class="mt-4 flex items-center gap-1 text-xs text-cyberCyan opacity-0 group-hover:opacity-100 transition-opacity">
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i><span>Try the copilot</span>
+          </div>
+        </div>
+        <!-- Feature 3 -->
+        <div class="scroll-reveal glass-panel p-6 group hover:-translate-y-2 transition-all duration-300" style="--delay:160ms">
+          <div class="w-12 h-12 rounded-xl bg-green-500/10 border border-green-500/30 flex items-center justify-center text-green-400 mb-6 group-hover:bg-green-500/25 group-hover:shadow-lg group-hover:shadow-green-500/20 transition-all">
+            <i data-lucide="file-check" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3 group-hover:text-white transition-colors">ATS Resume Optimization</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Paste your resume, get an instant ATS score, missing keywords, density analysis, and rewrite recommendations.</p>
+          <div class="mt-4 flex items-center gap-1 text-xs text-cyberCyan opacity-0 group-hover:opacity-100 transition-opacity">
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i><span>Analyze resume</span>
+          </div>
+        </div>
+        <!-- Feature 4 -->
+        <div class="scroll-reveal glass-panel p-6 group hover:-translate-y-2 transition-all duration-300" style="--delay:240ms">
+          <div class="w-12 h-12 rounded-xl bg-yellow-500/10 border border-yellow-500/30 flex items-center justify-center text-yellow-400 mb-6 group-hover:bg-yellow-500/25 group-hover:shadow-lg group-hover:shadow-yellow-500/20 transition-all">
+            <i data-lucide="code" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3 group-hover:text-white transition-colors">Integrated Coding Engine</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Write code in the built-in Monaco IDE. Deep AI review of complexity, coding standards, and edge-case bugs.</p>
+          <div class="mt-4 flex items-center gap-1 text-xs text-cyberCyan opacity-0 group-hover:opacity-100 transition-opacity">
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i><span>Open code editor</span>
+          </div>
+        </div>
+        <!-- Feature 5 -->
+        <div class="scroll-reveal glass-panel p-6 group hover:-translate-y-2 transition-all duration-300" style="--delay:320ms">
+          <div class="w-12 h-12 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400 mb-6 group-hover:bg-red-500/25 group-hover:shadow-lg group-hover:shadow-red-500/20 transition-all">
+            <i data-lucide="route" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3 group-hover:text-white transition-colors">Career Roadmaps</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Personalized 30, 60, and 90-day learning plans generated directly from your mock performance metrics.</p>
+          <div class="mt-4 flex items-center gap-1 text-xs text-cyberCyan opacity-0 group-hover:opacity-100 transition-opacity">
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i><span>View roadmaps</span>
+          </div>
+        </div>
+        <!-- Feature 6 -->
+        <div class="scroll-reveal glass-panel p-6 group hover:-translate-y-2 transition-all duration-300" style="--delay:400ms">
+          <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 mb-6 group-hover:bg-blue-500/25 group-hover:shadow-lg group-hover:shadow-blue-500/20 transition-all">
+            <i data-lucide="bar-chart-2" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3 group-hover:text-white transition-colors">Analytics Dashboard</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Track performance with score trends, radar skill charts, and detailed breakdowns to measure readiness.</p>
+          <div class="mt-4 flex items-center gap-1 text-xs text-cyberCyan opacity-0 group-hover:opacity-100 transition-opacity">
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i><span>See analytics</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how-it-works" class="py-24 px-6 border-t border-white/5 bg-cyberDark/20 relative overflow-hidden">
+    <!-- Section glow accent -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[300px] bg-cyberPurple/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto space-y-16 relative z-10">
+      <div class="text-center space-y-4 scroll-reveal">
+        <div class="inline-block text-xs font-bold tracking-widest uppercase text-cyberPurpleHover bg-cyberPurple/10 border border-cyberPurple/20 px-3 py-1 rounded-full mb-2">The Process</div>
+        <h2 class="text-3xl md:text-5xl font-bold">Simple <span class="text-gradient">3-Step</span> Success Workflow</h2>
+        <p class="text-gray-400 max-w-2xl mx-auto">From zero preparation to a confident offer in record time.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 relative">
+        <!-- Animated connecting line -->
+        <div class="hidden md:block absolute top-16 left-[16.67%] right-[16.67%] h-[2px] overflow-hidden z-0">
+          <div class="h-full w-full bg-gradient-to-r from-cyberPurple via-cyberCyan to-green-500 animate-[gradient-flow_4s_linear_infinite] bg-[length:200%_auto]"></div>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="scroll-reveal glass-panel p-8 text-center space-y-5 relative z-10 group hover:border-cyberPurple/30 transition-all duration-300" style="--delay:0ms">
+          <div class="w-14 h-14 rounded-full bg-cyberPurple text-white font-extrabold text-xl flex items-center justify-center mx-auto shadow-lg shadow-cyberPurple/40 group-hover:scale-110 transition-transform duration-300">1</div>
+          <h3 class="text-xl font-bold text-white">Choose Role &amp; Setup</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Select job role, experience level, and interview type — Technical, Coding, HR, or Behavioral.</p>
+          <div class="text-[11px] text-cyberPurple/80 font-semibold tracking-wider uppercase">~2 minutes</div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="scroll-reveal glass-panel p-8 text-center space-y-5 relative z-10 group hover:border-cyberCyan/30 transition-all duration-300" style="--delay:150ms">
+          <div class="w-14 h-14 rounded-full bg-cyberCyan text-white font-extrabold text-xl flex items-center justify-center mx-auto shadow-lg shadow-cyberCyan/40 group-hover:scale-110 transition-transform duration-300">2</div>
+          <h3 class="text-xl font-bold text-white">Speak / Code with Copilot</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Engage the voice assistant, write code in Monaco IDE, and watch the live copilot dashboard update in real-time.</p>
+          <div class="text-[11px] text-cyberCyan/80 font-semibold tracking-wider uppercase">Live AI feedback</div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="scroll-reveal glass-panel p-8 text-center space-y-5 relative z-10 group hover:border-green-500/30 transition-all duration-300" style="--delay:300ms">
+          <div class="w-14 h-14 rounded-full bg-green-500 text-white font-extrabold text-xl flex items-center justify-center mx-auto shadow-lg shadow-green-500/40 group-hover:scale-110 transition-transform duration-300">3</div>
+          <h3 class="text-xl font-bold text-white">Get Scorecard &amp; Roadmap</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Receive a full score breakdown, model answers, ATS feedback, and a printable 30-day prep roadmap.</p>
+          <div class="text-[11px] text-green-400/80 font-semibold tracking-wider uppercase">Instant report</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="py-24 px-6 border-t border-white/5">
+    <div class="max-w-7xl mx-auto space-y-16">
+      <div class="text-center space-y-4 scroll-reveal">
+        <div class="inline-block text-xs font-bold tracking-widest uppercase text-green-400 bg-green-500/10 border border-green-500/20 px-3 py-1 rounded-full mb-2">Success Stories</div>
+        <h2 class="text-3xl md:text-5xl font-bold">Trusted by <span class="text-gradient">Successful</span> Candidates</h2>
+        <p class="text-gray-400 max-w-2xl mx-auto">Real stories from people who landed offers at top tech companies using InterviewAce.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Testimonial 1 -->
+        <div class="scroll-reveal glass-panel p-6 flex flex-col justify-between group hover:border-cyberPurple/30 hover:-translate-y-1 transition-all duration-300" style="--delay:0ms">
+          <div class="mb-4 flex gap-1">
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+          </div>
+          <p class="text-gray-300 italic mb-6 text-sm leading-relaxed">
+            &ldquo;The real-time copilot is a game changer! Seeing my WPM and filler-word spikes helped me slow down. I walked into my AWS interview calm and cleared it easily!&rdquo;
+          </p>
+          <div class="flex items-center gap-3 border-t border-white/5 pt-4">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-cyberPurple to-cyberCyan flex items-center justify-center font-bold text-white text-sm">SN</div>
+            <div>
+              <div class="text-sm font-semibold text-white">Sarah N.</div>
+              <div class="text-xs text-cyberCyan">Software Engineer at AWS</div>
+            </div>
+          </div>
+        </div>
+        <!-- Testimonial 2 -->
+        <div class="scroll-reveal glass-panel p-6 flex flex-col justify-between group hover:border-cyberCyan/30 hover:-translate-y-1 transition-all duration-300" style="--delay:150ms">
+          <div class="mb-4 flex gap-1">
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+          </div>
+          <p class="text-gray-300 italic mb-6 text-sm leading-relaxed">
+            &ldquo;As a self-taught dev, behavioral rounds scared me. Gemini parsed my STAR stories, suggested rewrites, and the resume reviewer bumped my ATS score. Strongly recommended!&rdquo;
+          </p>
+          <div class="flex items-center gap-3 border-t border-white/5 pt-4">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-cyberCyan to-blue-500 flex items-center justify-center font-bold text-white text-sm">DK</div>
+            <div>
+              <div class="text-sm font-semibold text-white">Daniel K.</div>
+              <div class="text-xs text-cyberPurpleHover">Full Stack Dev at Stripe</div>
+            </div>
+          </div>
+        </div>
+        <!-- Testimonial 3 -->
+        <div class="scroll-reveal glass-panel p-6 flex flex-col justify-between group hover:border-green-500/30 hover:-translate-y-1 transition-all duration-300" style="--delay:300ms">
+          <div class="mb-4 flex gap-1">
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+          </div>
+          <p class="text-gray-300 italic mb-6 text-sm leading-relaxed">
+            &ldquo;Monaco Coding mode was incredible. The AI review didn&rsquo;t just check if my solution ran — it analyzed O(N) complexity and flagged clean-code standards like a real senior engineer would.&rdquo;
+          </p>
+          <div class="flex items-center gap-3 border-t border-white/5 pt-4">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-green-500 to-teal-400 flex items-center justify-center font-bold text-white text-sm">RL</div>
+            <div>
+              <div class="text-sm font-semibold text-white">Rohan L.</div>
+              <div class="text-xs text-green-400">CS Graduate — Google Offer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee Tech Ticker -->
+  <div class="relative overflow-hidden border-y border-white/5 py-4 bg-cyberDark/30">
+    <div class="marquee-track flex gap-16 items-center whitespace-nowrap">
+      <!-- Duplicate items for seamless loop -->
+      <span class="marquee-item"><i data-lucide="cpu" class="inline w-4 h-4 mr-1 text-cyberCyan"></i>Gemini 2.0 AI</span>
+      <span class="marquee-item"><i data-lucide="code-2" class="inline w-4 h-4 mr-1 text-cyberPurpleHover"></i>Monaco Editor</span>
+      <span class="marquee-item"><i data-lucide="mic" class="inline w-4 h-4 mr-1 text-green-400"></i>Speech Recognition</span>
+      <span class="marquee-item"><i data-lucide="bar-chart" class="inline w-4 h-4 mr-1 text-yellow-400"></i>Live WPM Tracking</span>
+      <span class="marquee-item"><i data-lucide="shield-check" class="inline w-4 h-4 mr-1 text-blue-400"></i>ATS Resume Scoring</span>
+      <span class="marquee-item"><i data-lucide="route" class="inline w-4 h-4 mr-1 text-red-400"></i>Career Roadmaps</span>
+      <span class="marquee-item"><i data-lucide="brain" class="inline w-4 h-4 mr-1 text-cyberCyan"></i>Behavioral Analysis</span>
+      <span class="marquee-item"><i data-lucide="zap" class="inline w-4 h-4 mr-1 text-cyberPurpleHover"></i>Instant Feedback</span>
+      <span class="marquee-item"><i data-lucide="trophy" class="inline w-4 h-4 mr-1 text-yellow-400"></i>Google · Amazon · Meta · Apple · Netflix · Microsoft</span>
+      <!-- Duplicate set for seamless loop -->
+      <span class="marquee-item"><i data-lucide="cpu" class="inline w-4 h-4 mr-1 text-cyberCyan"></i>Gemini 2.0 AI</span>
+      <span class="marquee-item"><i data-lucide="code-2" class="inline w-4 h-4 mr-1 text-cyberPurpleHover"></i>Monaco Editor</span>
+      <span class="marquee-item"><i data-lucide="mic" class="inline w-4 h-4 mr-1 text-green-400"></i>Speech Recognition</span>
+      <span class="marquee-item"><i data-lucide="bar-chart" class="inline w-4 h-4 mr-1 text-yellow-400"></i>Live WPM Tracking</span>
+      <span class="marquee-item"><i data-lucide="shield-check" class="inline w-4 h-4 mr-1 text-blue-400"></i>ATS Resume Scoring</span>
+      <span class="marquee-item"><i data-lucide="route" class="inline w-4 h-4 mr-1 text-red-400"></i>Career Roadmaps</span>
+      <span class="marquee-item"><i data-lucide="brain" class="inline w-4 h-4 mr-1 text-cyberCyan"></i>Behavioral Analysis</span>
+      <span class="marquee-item"><i data-lucide="zap" class="inline w-4 h-4 mr-1 text-cyberPurpleHover"></i>Instant Feedback</span>
+      <span class="marquee-item"><i data-lucide="trophy" class="inline w-4 h-4 mr-1 text-yellow-400"></i>Google · Amazon · Meta · Apple · Netflix · Microsoft</span>
+    </div>
+    <!-- Fade edges -->
+    <div class="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-cyberDarker to-transparent pointer-events-none"></div>
+    <div class="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-cyberDarker to-transparent pointer-events-none"></div>
+  </div>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="py-24 px-6 border-t border-white/5 bg-cyberDark/10 relative overflow-hidden">
+    <div class="absolute bottom-0 right-0 w-[500px] h-[300px] bg-cyberCyan/5 rounded-full blur-[100px] pointer-events-none"></div>
+    <div class="max-w-4xl mx-auto space-y-12 relative z-10">
+      <div class="text-center space-y-4 scroll-reveal">
+        <div class="inline-block text-xs font-bold tracking-widest uppercase text-cyberPurpleHover bg-cyberPurple/10 border border-cyberPurple/20 px-3 py-1 rounded-full mb-2">Got Questions?</div>
+        <h2 class="text-3xl md:text-5xl font-bold">Frequently Asked <span class="text-gradient">Questions</span></h2>
+        <p class="text-gray-400">Everything you need to know about the platform.</p>
+      </div>
+
+      <div class="space-y-3">
+        <!-- FAQ 1 -->
+        <div class="scroll-reveal faq-item glass-panel overflow-hidden" style="--delay:0ms">
+          <button onclick="toggleFaq(1)" class="w-full flex items-center justify-between text-left px-6 py-5 font-semibold text-white focus:outline-none group">
+            <span class="group-hover:text-cyberCyan transition-colors duration-200">How does the AI Interview Copilot work?</span>
+            <div class="w-7 h-7 rounded-full border border-white/10 flex items-center justify-center flex-shrink-0 group-hover:border-cyberCyan/40 transition-all">
+              <i data-lucide="chevron-down" class="w-4 h-4 text-gray-500 transition-transform duration-300" id="faq-icon-1"></i>
+            </div>
+          </button>
+          <div class="faq-body px-6" id="faq-content-1" style="max-height:0;overflow:hidden;transition:max-height 0.4s cubic-bezier(0.4,0,0.2,1), padding 0.3s ease">
+            <p class="text-sm text-gray-400 leading-relaxed pb-5">The Copilot utilizes browser-based Web Speech Recognition to monitor your speech in real-time. It computes Words Per Minute (WPM), detects filler terms like <em>&ldquo;um&rdquo;</em> or <em>&ldquo;like&rdquo;</em>, and updates a live canvas confidence gauge so you always know how you're performing.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="scroll-reveal faq-item glass-panel overflow-hidden" style="--delay:80ms">
+          <button onclick="toggleFaq(2)" class="w-full flex items-center justify-between text-left px-6 py-5 font-semibold text-white focus:outline-none group">
+            <span class="group-hover:text-cyberCyan transition-colors duration-200">Can I practice coding interviews?</span>
+            <div class="w-7 h-7 rounded-full border border-white/10 flex items-center justify-center flex-shrink-0 group-hover:border-cyberCyan/40 transition-all">
+              <i data-lucide="chevron-down" class="w-4 h-4 text-gray-500 transition-transform duration-300" id="faq-icon-2"></i>
+            </div>
+          </button>
+          <div class="faq-body px-6" id="faq-content-2" style="max-height:0;overflow:hidden;transition:max-height 0.4s cubic-bezier(0.4,0,0.2,1), padding 0.3s ease">
+            <p class="text-sm text-gray-400 leading-relaxed pb-5">Yes! Our Monaco IDE supports JavaScript, Python, C++, and Java. The AI reviews logic bugs, evaluates big-O time/space complexity, and returns refactoring suggestions — exactly like a senior engineer code review.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="scroll-reveal faq-item glass-panel overflow-hidden" style="--delay:160ms">
+          <button onclick="toggleFaq(3)" class="w-full flex items-center justify-between text-left px-6 py-5 font-semibold text-white focus:outline-none group">
+            <span class="group-hover:text-cyberCyan transition-colors duration-200">What AI model powers the platform?</span>
+            <div class="w-7 h-7 rounded-full border border-white/10 flex items-center justify-center flex-shrink-0 group-hover:border-cyberCyan/40 transition-all">
+              <i data-lucide="chevron-down" class="w-4 h-4 text-gray-500 transition-transform duration-300" id="faq-icon-3"></i>
+            </div>
+          </button>
+          <div class="faq-body px-6" id="faq-content-3" style="max-height:0;overflow:hidden;transition:max-height 0.4s cubic-bezier(0.4,0,0.2,1), padding 0.3s ease">
+            <p class="text-sm text-gray-400 leading-relaxed pb-5">We integrate with Google's Gemini 2.0 API — one of the most capable language models available. It enables long-context memory, smart conversational logic, instant ATS keyword matching, and near-human quality interview simulations.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="scroll-reveal faq-item glass-panel overflow-hidden" style="--delay:240ms">
+          <button onclick="toggleFaq(4)" class="w-full flex items-center justify-between text-left px-6 py-5 font-semibold text-white focus:outline-none group">
+            <span class="group-hover:text-cyberCyan transition-colors duration-200">Is my data and resume safe?</span>
+            <div class="w-7 h-7 rounded-full border border-white/10 flex items-center justify-center flex-shrink-0 group-hover:border-cyberCyan/40 transition-all">
+              <i data-lucide="chevron-down" class="w-4 h-4 text-gray-500 transition-transform duration-300" id="faq-icon-4"></i>
+            </div>
+          </button>
+          <div class="faq-body px-6" id="faq-content-4" style="max-height:0;overflow:hidden;transition:max-height 0.4s cubic-bezier(0.4,0,0.2,1), padding 0.3s ease">
+            <p class="text-sm text-gray-400 leading-relaxed pb-5">All resume data is processed client-side and never stored permanently on our servers. API calls go directly to Google's Gemini endpoint. No third-party analytics have access to your profile information or interview transcripts.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="scroll-reveal faq-item glass-panel overflow-hidden" style="--delay:320ms">
+          <button onclick="toggleFaq(5)" class="w-full flex items-center justify-between text-left px-6 py-5 font-semibold text-white focus:outline-none group">
+            <span class="group-hover:text-cyberCyan transition-colors duration-200">Can I use it without a Gemini API key?</span>
+            <div class="w-7 h-7 rounded-full border border-white/10 flex items-center justify-center flex-shrink-0 group-hover:border-cyberCyan/40 transition-all">
+              <i data-lucide="chevron-down" class="w-4 h-4 text-gray-500 transition-transform duration-300" id="faq-icon-5"></i>
+            </div>
+          </button>
+          <div class="faq-body px-6" id="faq-content-5" style="max-height:0;overflow:hidden;transition:max-height 0.4s cubic-bezier(0.4,0,0.2,1), padding 0.3s ease">
+            <p class="text-sm text-gray-400 leading-relaxed pb-5">Absolutely. InterviewAce includes a full offline mock-AI engine with curated questions, model answers, and scoring logic. Adding your Gemini API key unlocks the full real-time conversational experience.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="relative py-28 px-6 overflow-hidden">
+    <!-- Animated glow orbs -->
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+      <div class="w-[600px] h-[600px] bg-cyberPurple/10 rounded-full blur-[120px] pulse-slow"></div>
+    </div>
+    <div class="absolute top-0 right-0 w-[300px] h-[300px] bg-cyberCyan/8 rounded-full blur-[80px] pointer-events-none drift"></div>
+    <!-- Grid overlay -->
+    <div class="absolute inset-0 cyber-grid opacity-30 pointer-events-none"></div>
+
+    <div class="max-w-4xl mx-auto text-center relative z-10 space-y-8 scroll-reveal">
+      <div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-2 rounded-full text-xs text-gray-300 font-semibold float-animation">
+        <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+        <span>Join 12,000+ candidates leveling up their interview game</span>
+      </div>
+
+      <h2 class="text-4xl md:text-6xl font-extrabold text-white leading-tight">
+        Ready to Land Your
+        <span class="text-gradient block">Dream Offer?</span>
+      </h2>
+
+      <p class="text-lg text-gray-400 max-w-xl mx-auto">
+        Start your first AI mock interview right now — no signup card required. Get feedback in 60 seconds.
+      </p>
+
+      <div class="flex flex-col sm:flex-row justify-center gap-4 pt-2">
+        <button onclick="openAuthModal('signup')" class="glow-btn glow-btn-primary px-10 py-5 text-lg rounded-xl font-bold">
+          <i data-lucide="rocket" class="inline w-5 h-5 mr-2 -mt-0.5"></i>Start Free Interview
+        </button>
+        <a href="resume.html" class="glow-btn glow-btn-accent px-10 py-5 text-lg rounded-xl font-bold">
+          <i data-lucide="file-check" class="inline w-5 h-5 mr-2 -mt-0.5"></i>Analyze My Resume
+        </a>
+      </div>
+
+      <!-- Social proof strip -->
+      <div class="flex flex-wrap justify-center gap-8 pt-4 text-gray-500 text-sm">
+        <div class="flex items-center gap-2"><span class="text-yellow-400">★★★★★</span><span>4.9/5 by 800+ users</span></div>
+        <div class="flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-green-400"></i><span>No credit card needed</span></div>
+        <div class="flex items-center gap-2"><i data-lucide="zap" class="w-4 h-4 text-cyberCyan"></i><span>Results in 60 seconds</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/5 pt-16 pb-8 px-6 bg-cyberDarker relative overflow-hidden">
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[1px] bg-gradient-to-r from-transparent via-cyberPurple/40 to-transparent"></div>
+    <div class="max-w-7xl mx-auto">
+      <!-- Top footer row -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-white/5">
+        <!-- Brand -->
+        <div class="space-y-4 md:col-span-2">
+          <a href="index.html" class="flex items-center gap-2 text-white font-bold text-xl">
+            <div class="w-8 h-8 rounded-lg bg-gradient-cyber flex items-center justify-center shadow-lg shadow-cyberPurple/20">
+              <i data-lucide="brain" class="w-5 h-5 text-white"></i>
+            </div>
+            <span>Interview<span class="text-cyberCyan">Ace</span> <span class="text-xs bg-cyberPurple/30 text-cyberPurpleHover px-1.5 py-0.5 rounded border border-cyberPurple/40">AI</span></span>
+          </a>
+          <p class="text-sm text-gray-500 max-w-xs leading-relaxed">The most advanced AI interview preparation platform. Practice smarter, perform better, land offers faster.</p>
+          <div class="flex gap-3 pt-1">
+            <a href="#" class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center hover:border-cyberPurple/40 hover:bg-cyberPurple/10 transition-all">
+              <i data-lucide="twitter" class="w-4 h-4 text-gray-400"></i>
+            </a>
+            <a href="#" class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center hover:border-cyberCyan/40 hover:bg-cyberCyan/10 transition-all">
+              <i data-lucide="linkedin" class="w-4 h-4 text-gray-400"></i>
+            </a>
+            <a href="#" class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center hover:border-white/30 hover:bg-white/5 transition-all">
+              <i data-lucide="github" class="w-4 h-4 text-gray-400"></i>
+            </a>
+          </div>
+        </div>
+        <!-- Platform -->
+        <div class="space-y-4">
+          <div class="text-xs font-bold tracking-widest uppercase text-gray-500">Platform</div>
+          <ul class="space-y-2.5 text-sm text-gray-400">
+            <li><a href="interview.html" class="hover:text-white transition flex items-center gap-1.5"><i data-lucide="mic" class="w-3.5 h-3.5"></i>Mock Interviews</a></li>
+            <li><a href="resume.html" class="hover:text-white transition flex items-center gap-1.5"><i data-lucide="file-check" class="w-3.5 h-3.5"></i>Resume Auditor</a></li>
+            <li><a href="roadmaps.html" class="hover:text-white transition flex items-center gap-1.5"><i data-lucide="route" class="w-3.5 h-3.5"></i>Career Roadmaps</a></li>
+            <li><a href="dashboard.html" class="hover:text-white transition flex items-center gap-1.5"><i data-lucide="bar-chart-2" class="w-3.5 h-3.5"></i>Analytics</a></li>
+          </ul>
+        </div>
+        <!-- Legal -->
+        <div class="space-y-4">
+          <div class="text-xs font-bold tracking-widest uppercase text-gray-500">Legal &amp; Support</div>
+          <ul class="space-y-2.5 text-sm text-gray-400">
+            <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+            <li><a href="#" class="hover:text-white transition">Terms of Service</a></li>
+            <li><a href="#" class="hover:text-white transition">Cookie Policy</a></li>
+            <li><a href="#" class="hover:text-white transition">Contact Support</a></li>
+          </ul>
+        </div>
+      </div>
+      <!-- Bottom row -->
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4 pt-8 text-xs text-gray-600">
+        <p>&copy; 2026 InterviewAce AI &mdash; Built for the next generation of tech talent.</p>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+          <span>All systems operational</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal Overlay -->
+  <div id="auth-modal" class="fixed inset-0 z-50 bg-cyberDarker/80 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="glass-panel p-8 max-w-md w-full relative space-y-6 animated-border">
+      <!-- Close Button -->
+      <button onclick="closeAuthModal()" class="absolute right-4 top-4 text-gray-400 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Logo -->
+      <div class="text-center space-y-2">
+        <div class="w-10 h-10 rounded-lg bg-gradient-cyber flex items-center justify-center mx-auto shadow-lg">
+          <i data-lucide="brain" class="w-6 h-6 text-white"></i>
+        </div>
+        <h2 id="auth-title" class="text-2xl font-bold">Log In</h2>
+        <p id="auth-subtitle" class="text-xs text-gray-400">Welcome back. Enter your credentials to access your profile.</p>
+      </div>
+
+      <!-- Auth Form -->
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+        <!-- Name Field (only visible for sign up) -->
+        <div id="auth-field-name" class="space-y-1.5 hidden">
+          <label class="text-xs font-semibold text-gray-300">Name</label>
+          <input type="text" id="auth-name" class="w-full glass-input text-sm" placeholder="John Doe">
+        </div>
+        <!-- Email Field -->
+        <div class="space-y-1.5">
+          <label class="text-xs font-semibold text-gray-300">Email Address</label>
+          <input type="email" id="auth-email" class="w-full glass-input text-sm" required placeholder="name@domain.com">
+        </div>
+        <!-- Password Field -->
+        <div class="space-y-1.5 relative">
+          <div class="flex justify-between items-center">
+            <label class="text-xs font-semibold text-gray-300">Password</label>
+            <a href="#" onclick="switchAuthMode('forgot')" id="auth-forgot-link" class="text-[11px] text-cyberCyan hover:underline">Forgot password?</a>
+          </div>
+          <input type="password" id="auth-password" class="w-full glass-input text-sm" placeholder="••••••••">
+        </div>
+
+        <button type="submit" id="auth-submit-btn" class="glow-btn glow-btn-primary w-full py-3 rounded-lg text-sm mt-2">Log In</button>
+      </form>
+
+      <!-- Google Sign In -->
+      <div id="auth-social-box" class="space-y-4">
+        <div class="relative flex py-1 items-center">
+          <div class="flex-grow border-t border-white/5"></div>
+          <span class="flex-shrink mx-4 text-[10px] text-gray-500 uppercase tracking-widest">Or continue with</span>
+          <div class="flex-grow border-t border-white/5"></div>
+        </div>
+        
+        <button onclick="handleGoogleSignIn()" class="w-full py-2.5 bg-white/5 border border-white/10 hover:bg-white/10 text-white rounded-lg flex items-center justify-center gap-2 transition text-sm">
+          <svg class="w-4 h-4" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+            <path fill="currentColor" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" stroke="none" />
+            <path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" stroke="none" />
+            <path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" stroke="none" />
+          </svg>
+          Google Cloud Authenticate
+        </button>
+      </div>
+
+      <!-- Footer switch -->
+      <div id="auth-footer-text" class="text-center text-xs text-gray-500">
+        Don't have an account? <a href="#" onclick="switchAuthMode('signup')" class="text-cyberCyan hover:underline font-semibold">Sign Up</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Javascript Modules -->
+  <script src="app.js"></script>
+  <script src="copilot.js"></script>
+  
+  <!-- Local landing page UI script -->
+  <script>
+    let activeAuthMode = 'login';
+    let demoRecognition = null;
+    let isDemoRecording = false;
+    let demoPacingTimer = null;
+    let demoQuestionAudio = null;
+
+    // Check if user already logged in to redirect or show dashboard link
+    function checkUserSession() {
+      const store = window.appStore;
+      const navLogin = document.getElementById("nav-login-btn");
+      const navSignup = document.getElementById("nav-signup-btn");
+      const redirectBtn = document.getElementById("dashboard-redirect-btn");
+
+      if (store.user) {
+        navLogin.classList.add("hidden");
+        navSignup.classList.add("hidden");
+        redirectBtn.classList.remove("hidden");
+      } else {
+        navLogin.classList.remove("hidden");
+        navSignup.classList.remove("hidden");
+        redirectBtn.classList.add("hidden");
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      checkUserSession();
+      lucide.createIcons();
+      initTypewriter();
+      initMouseGlow();
+      initScrollReveal();
+      initCounters();
+    });
+
+    /* ============================================================
+       TYPEWRITER EFFECT
+    ============================================================ */
+    function initTypewriter() {
+      const line1Text = "Master Every Interview";
+      const line2Phrases = [
+        "With AI-Powered Coaching",
+        "Using Real-Time Copilot",
+        "With Gemini Intelligence",
+        "And Land Your Dream Job"
+      ];
+
+      let l1done = false;
+      let l1idx = 0;
+      let l2phrase = 0;
+      let l2idx = 0;
+      let erasing = false;
+      const l1el = document.getElementById("hero-line-1");
+      const l2el = document.getElementById("hero-line-2");
+      if (!l1el || !l2el) return;
+
+      function typeLine1() {
+        if (l1idx < line1Text.length) {
+          l1el.textContent += line1Text[l1idx++];
+          setTimeout(typeLine1, 55);
+        } else {
+          l1done = true;
+          setTimeout(typeLine2, 300);
+        }
+      }
+
+      function typeLine2() {
+        const phrase = line2Phrases[l2phrase];
+        if (!erasing) {
+          if (l2idx < phrase.length) {
+            l2el.textContent += phrase[l2idx++];
+            setTimeout(typeLine2, 60);
+          } else {
+            setTimeout(() => { erasing = true; typeLine2(); }, 2800);
+          }
+        } else {
+          if (l2idx > 0) {
+            l2el.textContent = phrase.substring(0, --l2idx);
+            setTimeout(typeLine2, 30);
+          } else {
+            erasing = false;
+            l2phrase = (l2phrase + 1) % line2Phrases.length;
+            setTimeout(typeLine2, 200);
+          }
+        }
+      }
+
+      typeLine1();
+    }
+
+    /* ============================================================
+       MOUSE GLOW FOLLOW
+    ============================================================ */
+    function initMouseGlow() {
+      const body = document.body;
+      document.addEventListener("mousemove", (e) => {
+        const rect = body.getBoundingClientRect();
+        const x = ((e.clientX / window.innerWidth) * 100).toFixed(1) + "%";
+        const y = ((e.clientY / window.innerHeight) * 100).toFixed(1) + "%";
+        body.style.setProperty("--mouse-x", x);
+        body.style.setProperty("--mouse-y", y);
+      });
+    }
+
+    /* ============================================================
+       INTERSECTION OBSERVER — SCROLL REVEALS
+    ============================================================ */
+    function initScrollReveal() {
+      const els = document.querySelectorAll(".scroll-reveal");
+      if (!els.length) return;
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const delay = entry.target.style.getPropertyValue("--delay") || "0ms";
+            entry.target.style.animationDelay = delay;
+            entry.target.classList.add("reveal-staggered");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      els.forEach(el => observer.observe(el));
+    }
+
+    /* ============================================================
+       ANIMATED COUNTERS
+    ============================================================ */
+    function initCounters() {
+      const counters = document.querySelectorAll(".counter");
+      if (!counters.length) return;
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animateCounter(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.5 });
+
+      counters.forEach(c => observer.observe(c));
+    }
+
+    function animateCounter(el) {
+      const target = parseInt(el.dataset.target, 10);
+      const duration = 1800;
+      const step = target / (duration / 16);
+      let current = 0;
+
+      const tick = () => {
+        current = Math.min(current + step, target);
+        el.textContent = Math.floor(current).toLocaleString();
+        if (current < target) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+
+    // Auth Overlay Operations
+    function openAuthModal(mode) {
+      document.getElementById("auth-modal").classList.remove("hidden");
+      switchAuthMode(mode);
+    }
+
+    function closeAuthModal() {
+      document.getElementById("auth-modal").classList.add("hidden");
+    }
+
+    function switchAuthMode(mode) {
+      activeAuthMode = mode;
+      const title = document.getElementById("auth-title");
+      const subtitle = document.getElementById("auth-subtitle");
+      const nameField = document.getElementById("auth-field-name");
+      const forgotLink = document.getElementById("auth-forgot-link");
+      const submitBtn = document.getElementById("auth-submit-btn");
+      const footerText = document.getElementById("auth-footer-text");
+      const socialBox = document.getElementById("auth-social-box");
+
+      if (mode === 'login') {
+        title.innerText = "Log In";
+        subtitle.innerText = "Welcome back. Enter your credentials to access your profile.";
+        nameField.classList.add("hidden");
+        forgotLink.classList.remove("hidden");
+        submitBtn.innerText = "Log In";
+        socialBox.classList.remove("hidden");
+        footerText.innerHTML = `Don't have an account? <a href="#" onclick="switchAuthMode('signup')" class="text-cyberCyan hover:underline font-semibold">Sign Up</a>`;
+      } else if (mode === 'signup') {
+        title.innerText = "Create Account";
+        subtitle.innerText = "Enter your details to register and practice mock interviews.";
+        nameField.classList.remove("hidden");
+        forgotLink.classList.add("hidden");
+        submitBtn.innerText = "Create Account";
+        socialBox.classList.remove("hidden");
+        footerText.innerHTML = `Already have an account? <a href="#" onclick="switchAuthMode('login')" class="text-cyberCyan hover:underline font-semibold">Log In</a>`;
+      } else if (mode === 'forgot') {
+        title.innerText = "Reset Password";
+        subtitle.innerText = "Enter your email address and we will mail you a password reset link.";
+        nameField.classList.add("hidden");
+        forgotLink.classList.add("hidden");
+        submitBtn.innerText = "Send Recovery Email";
+        socialBox.classList.add("hidden");
+        footerText.innerHTML = `Remembered your password? <a href="#" onclick="switchAuthMode('login')" class="text-cyberCyan hover:underline font-semibold">Log In</a>`;
+      }
+    }
+
+    function handleAuthSubmit(event) {
+      event.preventDefault();
+      const email = document.getElementById("auth-email").value;
+      const name = document.getElementById("auth-name").value || "Candidate";
+      
+      if (activeAuthMode === 'login') {
+        window.appStore.login(email, "password123");
+      } else if (activeAuthMode === 'signup') {
+        window.appStore.signup(name, email, "password123");
+      } else if (activeAuthMode === 'forgot') {
+        alert("Recovery link sent! (Mock)");
+        closeAuthModal();
+        return;
+      }
+      
+      closeAuthModal();
+      checkUserSession();
+      window.location.href = "dashboard.html";
+    }
+
+    function handleGoogleSignIn() {
+      window.appStore.login("google.user@gmail.com", "google");
+      closeAuthModal();
+      checkUserSession();
+      window.location.href = "dashboard.html";
+    }
+
+    // Interactive Demo Operations
+    function startDemo() {
+      document.getElementById("demo-start-panel").classList.add("hidden");
+      document.getElementById("demo-chat-panel").classList.remove("hidden");
+      
+      const messagesDiv = document.getElementById("demo-messages");
+      messagesDiv.innerHTML = "";
+      
+      // Append AI greeting
+      const aiText = "Welcome to your interactive mock demo. Explain a technical challenge you solved recently. Mention the technologies used and how you optimized the solution.";
+      appendDemoMessage("AI", aiText);
+      
+      // Speak AI Greeting
+      window.VoiceAssistant.speak(aiText);
+      
+      window.copilotEngine.startSession();
+      initSpeechRecognition();
+    }
+
+    function resetDemo() {
+      document.getElementById("demo-feedback-panel").classList.add("hidden");
+      document.getElementById("demo-start-panel").classList.remove("hidden");
+      if (demoRecognition) {
+        try { demoRecognition.stop(); } catch(e){}
+      }
+      isDemoRecording = false;
+      window.VoiceAssistant.stop();
+    }
+
+    function appendDemoMessage(sender, text) {
+      const messagesDiv = document.getElementById("demo-messages");
+      const bubble = document.createElement("div");
+      
+      if (sender === "AI") {
+        bubble.className = "bg-white/5 border border-white/5 p-3 rounded-lg text-left text-xs max-w-[85%] self-start space-y-1";
+        bubble.innerHTML = `<span class="text-cyberCyan font-bold block">AI Coach</span><p>${text}</p>`;
+      } else {
+        bubble.className = "bg-cyberPurple/20 border border-cyberPurple/30 p-3 rounded-lg text-left text-xs max-w-[85%] ml-auto text-white space-y-1";
+        bubble.innerHTML = `<span class="text-cyberPurpleHover font-bold block">You</span><p>${text}</p>`;
+      }
+      
+      messagesDiv.appendChild(bubble);
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+
+    // Speech-to-Text configuration for Demo
+    function initSpeechRecognition() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        document.getElementById("demo-copilot-status").innerText = "Speech-to-text not supported in browser. Please type.";
+        return;
+      }
+      
+      demoRecognition = new SpeechRecognition();
+      demoRecognition.continuous = true;
+      demoRecognition.interimResults = true;
+      demoRecognition.lang = 'en-US';
+
+      demoRecognition.onstart = () => {
+        isDemoRecording = true;
+        document.getElementById("demo-mic-icon").setAttribute("data-lucide", "mic-off");
+        document.getElementById("demo-mic-icon").classList.add("text-red-400");
+        document.getElementById("demo-copilot-status").innerText = "🎤 Copilot analyzing pacing...";
+        lucide.createIcons();
+      };
+
+      demoRecognition.onresult = (event) => {
+        let interimTranscript = '';
+        let finalTranscript = '';
+
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+          if (event.results[i].isFinal) {
+            finalTranscript += event.results[i][0].transcript;
+          } else {
+            interimTranscript += event.results[i][0].transcript;
+          }
+        }
+        
+        const currentText = (document.getElementById("demo-user-input").value + " " + finalTranscript + " " + interimTranscript).trim();
+        window.copilotEngine.analyzeText(currentText);
+        
+        // Show status
+        const pace = window.copilotEngine.speakingPaceText;
+        const wpm = window.copilotEngine.currentWPM;
+        document.getElementById("demo-copilot-status").innerText = `🎤 Live: ${wpm} WPM (${pace})`;
+      };
+
+      demoRecognition.onerror = (e) => {
+        console.error("Speech error", e);
+      };
+
+      demoRecognition.onend = () => {
+        isDemoRecording = false;
+        document.getElementById("demo-mic-icon").setAttribute("data-lucide", "mic");
+        document.getElementById("demo-mic-icon").classList.remove("text-red-400");
+        lucide.createIcons();
+      };
+    }
+
+    function toggleDemoSpeech() {
+      if (!demoRecognition) {
+        alert("Speech Recognition not supported in this browser. Please type your answer.");
+        return;
+      }
+      if (isDemoRecording) {
+        demoRecognition.stop();
+      } else {
+        // Clear input first
+        document.getElementById("demo-user-input").value = "";
+        demoRecognition.start();
+      }
+    }
+
+    async function submitDemoAnswer() {
+      const answer = document.getElementById("demo-user-input").value.trim();
+      if (!answer) return alert("Please type or speak an answer first.");
+
+      if (isDemoRecording && demoRecognition) {
+        demoRecognition.stop();
+      }
+
+      appendDemoMessage("USER", answer);
+      window.VoiceAssistant.stop();
+
+      // Show loader
+      document.getElementById("demo-chat-panel").classList.add("hidden");
+      document.getElementById("demo-loading-panel").classList.remove("hidden");
+
+      // Set custom timing texts
+      const loaderText = document.getElementById("demo-loader-text");
+      loaderText.innerText = "Analyzing grammar & structure...";
+      
+      setTimeout(() => { loaderText.innerText = "Checking speech pacing & filler terms..."; }, 800);
+      setTimeout(() => { loaderText.innerText = "Formulating feedback ratings..."; }, 1500);
+
+      // Perform Mock AI Analysis (uses locally defined responses)
+      setTimeout(() => {
+        const results = generateMockFeedback(answer, 0, "Technical").evaluation;
+        
+        document.getElementById("demo-loading-panel").classList.add("hidden");
+        document.getElementById("demo-feedback-panel").classList.remove("hidden");
+        
+        // Render scores
+        document.getElementById("demo-score-clarity").innerText = `${results.ClarityScore}%`;
+        
+        const wpm = window.copilotEngine.currentWPM || 125;
+        const pace = window.copilotEngine.speakingPaceText === "Ready" ? "Optimal" : window.copilotEngine.speakingPaceText;
+        document.getElementById("demo-score-wpm").innerText = `${wpm} (${pace})`;
+        
+        document.getElementById("demo-feedback-strengths").innerText = results.Strengths;
+        document.getElementById("demo-feedback-weaknesses").innerText = results.Weaknesses;
+
+      }, 2200);
+    }
+
+    // Toggle FAQ accordions (smooth slide)
+    function toggleFaq(id) {
+      const content = document.getElementById(`faq-content-${id}`);
+      const icon = document.getElementById(`faq-icon-${id}`);
+      const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+
+      // Close all
+      document.querySelectorAll('.faq-body').forEach(c => { c.style.maxHeight = '0px'; });
+      document.querySelectorAll('[id^="faq-icon-"]').forEach(i => { i.style.transform = 'rotate(0deg)'; });
+
+      if (!isOpen) {
+        content.style.maxHeight = content.scrollHeight + 'px';
+        icon.style.transform = 'rotate(180deg)';
+      }
+    }
+
+    /* ============================================================
+       SCROLL PROGRESS BAR
+    ============================================================ */
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      const bar = document.getElementById('scroll-progress');
+      if (bar) bar.style.width = pct + '%';
+    }, { passive: true });
+
+    /* ============================================================
+       SCROLL-SPY NAV LINKS
+    ============================================================ */
+    (function initScrollSpy() {
+      const sections = ['features', 'how-it-works', 'testimonials', 'faq'];
+      const links = document.querySelectorAll('.nav-link');
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const link = document.querySelector(`.nav-link[data-section="${entry.target.id}"]`);
+          if (!link) return;
+          if (entry.isIntersecting) {
+            links.forEach(l => l.classList.remove('nav-active'));
+            link.classList.add('nav-active');
+          }
+        });
+      }, { threshold: 0.35 });
+
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) observer.observe(el);
+      });
+    })();
+  </script>
+</body>
+</html>

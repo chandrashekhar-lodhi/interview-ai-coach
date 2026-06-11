@@ -96,8 +96,9 @@ class Store {
       this.user = JSON.parse(localStorage.getItem("ace_user")) || null;
       // Hard-wired Gemini API key (new AQ. format) — user can override via localStorage
       let storedKey = localStorage.getItem("ace_api_key") || "";
-      // Migrate: If they have the old invalid placeholder key stored, clear it
-      if (storedKey === "AIzaSyBs1LHJpZK7_e5a23GxcStGjFnQUzAjDUQ") {
+      // Migrate: If they have an invalid placeholder key stored, clear it
+      if (storedKey && storedKey.startsWith("AIzaSy")) {
+        // Clear old/invalid keys
         storedKey = "";
         localStorage.removeItem("ace_api_key");
       }

@@ -96,12 +96,12 @@ class Store {
       this.user = JSON.parse(localStorage.getItem("ace_user")) || null;
       // Hard-wired Gemini API key (new AQ. format) — user can override via localStorage
       let storedKey = localStorage.getItem("ace_api_key") || "";
-      // Migrate: If they have the old invalid placeholder key stored, clear it so they use the new hardcoded default
+      // Migrate: If they have the old invalid placeholder key stored, clear it
       if (storedKey === "AIzaSyBs1LHJpZK7_e5a23GxcStGjFnQUzAjDUQ") {
         storedKey = "";
         localStorage.removeItem("ace_api_key");
       }
-      this.apiKey = storedKey || "AQ.Ab8RN6JieLWFhyY09LWM4s3cuJoSf9eFkXo4PPM6k-DRl1ywWA";
+      this.apiKey = storedKey || "";
       this.apiModel = localStorage.getItem("ace_api_model") || "gemini-2.0-flash";
       this.interviews = JSON.parse(localStorage.getItem("ace_interviews"));
       this.resumes = JSON.parse(localStorage.getItem("ace_resumes"));
